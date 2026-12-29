@@ -14,506 +14,337 @@
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Fluxelerate | n8n, Make and Excel Automation Consultant, Financial Modeling Expert</title>
-<meta name="description" content="Fluxelerate builds n8n, Make.com and Excel/VBA automations and audit-grade financial models for businesses worldwide. Free tools: Excel Formula X-Ray and Automation ROI Calculator.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-:root{
-  --ink:#131a2e;
-  --ink-soft:#4a5470;
-  --paper:#f5f7fb;
-  --card:#ffffff;
-  --line:#dfe5f0;
-  --indigo:#4b48d6;
-  --indigo-deep:#37349e;
-  --teal:#0d9d92;
-  --amber:#e8971e;
-  --rose:#d6486e;
-  --mono:'IBM Plex Mono',monospace;
-  --sans:'IBM Plex Sans',sans-serif;
-  --disp:'Sora',sans-serif;
-}
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{font-family:var(--sans);color:var(--ink);background:var(--paper);line-height:1.6;font-size:16.5px}
-img{max-width:100%}
-a{color:var(--indigo);text-decoration:none}
-h1,h2,h3{font-family:var(--disp);line-height:1.15}
-.wrap{max-width:1140px;margin:0 auto;padding:0 24px}
-.eyebrow{font-family:var(--mono);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--indigo);display:inline-flex;align-items:center;gap:.5rem}
-.eyebrow::before{content:"";width:22px;height:2px;background:var(--indigo);display:inline-block}
-section{padding:96px 0}
-.section-head{max-width:640px;margin-bottom:56px}
-.section-head h2{font-size:clamp(1.7rem,3.4vw,2.4rem);margin:.6rem 0 .8rem;font-weight:700}
-.section-head p{color:var(--ink-soft)}
-
-/* NAV */
-nav{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(245,247,251,.85);backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .3s}
-nav.scrolled{border-color:var(--line)}
-.nav-inner{display:flex;align-items:center;justify-content:space-between;height:68px}
-.logo{font-family:var(--disp);font-weight:800;font-size:1.25rem;color:var(--ink);display:flex;align-items:center;gap:.55rem}
-.logo-mark{width:30px;height:30px;flex:none}
-.nav-links{display:flex;gap:1.9rem;align-items:center}
-.nav-links a{color:var(--ink-soft);font-size:.92rem;font-weight:500;transition:color .2s}
-.nav-links a:hover{color:var(--ink)}
-.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.72rem 1.35rem;border-radius:9px;font-weight:600;font-size:.95rem;transition:transform .15s,box-shadow .15s;cursor:pointer;border:none;font-family:var(--sans)}
-.btn-primary{background:var(--indigo);color:#fff;box-shadow:0 6px 18px rgba(75,72,214,.28)}
-.btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(75,72,214,.34)}
-.btn-ghost{border:1.5px solid var(--line);color:var(--ink);background:var(--card)}
-.btn-ghost:hover{border-color:var(--indigo);color:var(--indigo)}
-.nav-cta{padding:.55rem 1.1rem;font-size:.88rem}
-.menu-btn{display:none;background:none;border:none;font-size:1.5rem;color:var(--ink);cursor:pointer}
-
-/* HERO */
-.hero{padding:150px 0 90px;position:relative;overflow:hidden}
-.hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(circle,#c9d2e6 1.1px,transparent 1.1px);background-size:26px 26px;opacity:.55;mask-image:linear-gradient(to bottom,black 65%,transparent)}
-.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;position:relative}
-.hero h1{font-size:clamp(2.2rem,4.6vw,3.35rem);font-weight:800;letter-spacing:-.02em;margin:1rem 0 1.2rem}
-.hero h1 em{font-style:normal;color:var(--indigo);position:relative;white-space:nowrap}
-.hero p.lead{font-size:1.13rem;color:var(--ink-soft);max-width:520px;margin-bottom:2rem}
-.hero-ctas{display:flex;gap:.9rem;flex-wrap:wrap}
-.hero-note{margin-top:1.6rem;font-family:var(--mono);font-size:.8rem;color:var(--ink-soft)}
-.hero-note b{color:var(--teal);font-weight:500}
-
-/* workflow canvas */
-.canvas-card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 24px 60px rgba(19,26,46,.10);padding:18px 14px 10px;position:relative}
-.canvas-bar{display:flex;gap:6px;padding:0 6px 12px}
-.canvas-bar span{width:10px;height:10px;border-radius:50%;background:var(--line)}
-.canvas-bar span:first-child{background:var(--rose)}
-.canvas-bar span:nth-child(2){background:var(--amber)}
-.canvas-bar span:nth-child(3){background:var(--teal)}
-.flow-svg{width:100%;height:auto;display:block}
-.node-label{font-family:var(--mono);font-size:10.5px;fill:var(--ink)}
-.node-sub{font-family:var(--mono);font-size:8.5px;fill:#7c86a3}
-.wire{fill:none;stroke:#c6cde0;stroke-width:2}
-.pulse{fill:none;stroke-width:2.5;stroke-dasharray:6 90;stroke-linecap:round;animation:flow 3.2s linear infinite}
-@keyframes flow{to{stroke-dashoffset:-96}}
-
-/* STATS */
-.stats{padding:0 0 20px}
-.stats-strip{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:14px;background:var(--card);overflow:hidden}
-.stat{padding:26px 22px;text-align:center;border-right:1px solid var(--line)}
-.stat:last-child{border-right:none}
-.stat b{font-family:var(--disp);font-size:1.9rem;font-weight:700;display:block;color:var(--ink)}
-.stat span{font-family:var(--mono);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft)}
-
-/* SERVICES */
-.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.svc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:30px 26px;transition:transform .2s,box-shadow .2s;position:relative;overflow:hidden}
-.svc:hover{transform:translateY(-5px);box-shadow:0 18px 40px rgba(19,26,46,.09)}
-.svc::before{content:"";position:absolute;top:0;left:0;right:0;height:3.5px;background:var(--c,var(--indigo))}
-.svc-icon{width:46px;height:46px;border-radius:11px;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--c,var(--indigo)) 12%,white);margin-bottom:1.1rem}
-.svc-icon svg{width:23px;height:23px;stroke:var(--c,var(--indigo))}
-.svc h3{font-size:1.13rem;margin-bottom:.55rem;font-weight:600}
-.svc p{font-size:.94rem;color:var(--ink-soft)}
-.svc .tools{margin-top:1rem;display:flex;flex-wrap:wrap;gap:.4rem}
-.svc .tools span{font-family:var(--mono);font-size:.68rem;padding:.28rem .55rem;border:1px solid var(--line);border-radius:999px;color:var(--ink-soft)}
-
-/* PROCESS */
-.process{background:var(--ink);color:#e8ecf6;border-radius:0}
-.process .eyebrow{color:#9aa5ff}.process .eyebrow::before{background:#9aa5ff}
-.process h2{color:#fff}
-.process .section-head p{color:#a9b2c9}
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;counter-reset:step;position:relative}
-.step{padding:26px 26px 10px;position:relative;counter-increment:step;border-left:1px solid #2a3350}
-.step::before{content:"0" counter(step);font-family:var(--mono);color:#8f9bff;font-size:.85rem;display:block;margin-bottom:1rem}
-.step h3{font-size:1.02rem;color:#fff;margin-bottom:.5rem;font-weight:600}
-.step p{font-size:.9rem;color:#a9b2c9}
-
-/* RESULTS */
-.results-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
-.result{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:28px}
-.result .metric{font-family:var(--disp);font-size:1.7rem;font-weight:700;color:var(--indigo)}
-.result h3{font-size:1.05rem;margin:.5rem 0 .45rem;font-weight:600}
-.result p{font-size:.92rem;color:var(--ink-soft)}
-.result .tag{font-family:var(--mono);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--teal)}
-
-/* CERTS */
-.cert-wall{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-.cert{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px 20px;display:flex;flex-direction:column;gap:.35rem;transition:border-color .2s}
-.cert:hover{border-color:var(--indigo)}
-.cert .org{font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft)}
-.cert b{font-size:.95rem;font-weight:600;line-height:1.35}
-.cert .yr{font-family:var(--mono);font-size:.72rem;color:var(--teal);margin-top:auto;padding-top:.5rem}
-
-/* ABOUT */
-.about-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:56px;align-items:center}
-.about-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:34px;box-shadow:0 18px 44px rgba(19,26,46,.07)}
-.about-card .role{font-family:var(--mono);font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--indigo);margin-bottom:.3rem}
-.about-card h3{font-size:1.5rem;font-weight:700;margin-bottom:1rem}
-.about-card p{font-size:.95rem;color:var(--ink-soft);margin-bottom:.9rem}
-.about-links{display:flex;gap:.7rem;margin-top:1.3rem;flex-wrap:wrap}
-.about-links a{font-family:var(--mono);font-size:.78rem;border:1px solid var(--line);border-radius:8px;padding:.5rem .85rem;color:var(--ink);transition:border-color .2s,color .2s}
-.about-links a:hover{border-color:var(--indigo);color:var(--indigo)}
-.about-text h2{font-size:clamp(1.6rem,3vw,2.2rem);margin:.6rem 0 1rem;font-weight:700}
-.about-text p{color:var(--ink-soft);margin-bottom:1rem}
-
-/* CONTACT */
-.contact{background:linear-gradient(135deg,var(--indigo-deep),var(--indigo));border-radius:22px;color:#fff;padding:70px 56px;display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;position:relative;overflow:hidden}
-.contact::after{content:"";position:absolute;right:-80px;top:-80px;width:320px;height:320px;border-radius:50%;background:rgba(255,255,255,.07)}
-.contact h2{font-size:clamp(1.7rem,3.2vw,2.3rem);font-weight:700;margin-bottom:.9rem}
-.contact p{color:#d9dcff;max-width:460px}
-.contact-form{display:flex;flex-direction:column;gap:.85rem;position:relative;z-index:1}
-.contact-form label{display:flex;flex-direction:column;gap:.35rem;font-size:.82rem;font-weight:500;color:#d9dcff}
-.contact-form input,.contact-form textarea{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:10px;padding:.8rem .95rem;color:#fff;font-family:var(--sans);font-size:.95rem;resize:vertical;transition:border-color .2s,background .2s}
-.contact-form input::placeholder,.contact-form textarea::placeholder{color:#aab1e8}
-.contact-form input:focus,.contact-form textarea:focus{outline:none;border-color:#fff;background:rgba(255,255,255,.16)}
-.form-btn{background:#fff;color:var(--indigo-deep);justify-content:center;margin-top:.2rem}
-.form-btn:hover{transform:translateY(-2px)}
-.form-alt{font-size:.82rem;color:#c3c8f5}
-.form-alt a{color:#fff;text-decoration:underline}
-
-footer{padding:40px 0 48px;color:var(--ink-soft);font-size:.85rem}
-.foot-inner{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
-.foot-inner .logo{font-size:1rem}
-
-/* reveal */
-body.js .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
-body.js .reveal.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){
-  .reveal{opacity:1;transform:none;transition:none}
-  .pulse{animation:none}
-  html{scroll-behavior:auto}
-}
-
-@media(max-width:960px){
-  .hero-grid,.about-grid,.contact{grid-template-columns:1fr}
-  .svc-grid{grid-template-columns:1fr 1fr}
-  .steps{grid-template-columns:1fr 1fr}
-  .cert-wall{grid-template-columns:1fr 1fr}
-  .stats-strip{grid-template-columns:1fr 1fr}
-  .stat:nth-child(2){border-right:none}
-  .stat:nth-child(-n+2){border-bottom:1px solid var(--line)}
-  .contact{padding:48px 32px}
-}
-@media(max-width:640px){
-  .nav-links{display:none;position:absolute;top:68px;left:0;right:0;background:var(--paper);flex-direction:column;padding:1.4rem 24px 1.8rem;border-bottom:1px solid var(--line);gap:1.2rem;align-items:flex-start}
-  .nav-links.open{display:flex}
-  .menu-btn{display:block}
-  .svc-grid,.steps,.results-grid,.cert-wall{grid-template-columns:1fr}
-  .step{border-left:none;border-top:1px solid #2a3350;padding-left:0}
-  section{padding:70px 0}
-  .hero{padding:120px 0 60px}
-}
-</style>
+<title>Fluxelerate | Excel, Financial Modeling and Workflow Automation Consultant</title>
+<meta name="description" content="Financial models, Excel and Google Sheets systems, and n8n, Make and Power Automate workflows built by Adnan Gohar. 100% Job Success Score and Top Rated Plus on Upwork.">
 <link rel="canonical" href="https://fluxelerate.com/">
 <meta name="robots" content="index, follow">
+<meta name="theme-color" content="#2b2799">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232b2799'/%3E%3Cpath d='M10 15 21 9.5M10 17l11 5.5' stroke='%23fff' stroke-width='2'/%3E%3Ccircle cx='9' cy='16' r='3.5' fill='%23fff'/%3E%3Ccircle cx='23' cy='9' r='3' fill='%2335c9bb'/%3E%3Ccircle cx='23' cy='23' r='3' fill='%23f0a22e'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600;700&family=Libre+Franklin:wght@400;500;600&display=swap" rel="stylesheet">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Fluxelerate">
-<meta property="og:title" content="Fluxelerate | n8n, Make and Excel Automation Consultant, Financial Modeling Expert">
-<meta property="og:description" content="Fluxelerate builds n8n, Make.com and Excel/VBA automations and audit-grade financial models for businesses worldwide. Free tools: Excel Formula X-Ray and Automation ROI Calculator.">
+<meta property="og:title" content="Fluxelerate | Excel, Financial Modeling and Workflow Automation Consultant">
+<meta property="og:description" content="Financial models, Excel and Google Sheets systems, and n8n, Make and Power Automate workflows built by Adnan Gohar. 100% Job Success Score and Top Rated Plus on Upwork.">
 <meta property="og:url" content="https://fluxelerate.com/">
 <meta property="og:image" content="https://fluxelerate.com/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Fluxelerate | n8n, Make and Excel Automation Consultant, Financial Modeling Expert">
-<meta name="twitter:description" content="Fluxelerate builds n8n, Make.com and Excel/VBA automations and audit-grade financial models for businesses worldwide. Free tools: Excel Formula X-Ray and Automation ROI Calculator.">
+<meta name="twitter:title" content="Fluxelerate | Excel, Financial Modeling and Workflow Automation Consultant">
+<meta name="twitter:description" content="Financial models, Excel and Google Sheets systems, and n8n, Make and Power Automate workflows built by Adnan Gohar. 100% Job Success Score and Top Rated Plus on Upwork.">
 <meta name="twitter:image" content="https://fluxelerate.com/og-image.png">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "name": "Fluxelerate", "url": "https://fluxelerate.com/", "founder": {"@type": "Person", "name": "Adnan Gohar", "sameAs": "https://www.linkedin.com/in/adnangohar"}, "description": "No-code automation (n8n, Make.com, Power Automate) and financial modeling consultancy.", "areaServed": "Worldwide", "email": "Adnan0574@gmail.com"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Fluxelerate","url":"https://fluxelerate.com/","founder":{"@type":"Person","name":"Adnan Gohar","sameAs":"https://www.linkedin.com/in/adnangohar"},"description":"Financial models, Excel and Google Sheets systems, and n8n, Make and Power Automate workflows built by Adnan Gohar. 100% Job Success Score and Top Rated Plus on Upwork.","areaServed":"Worldwide"}</script>
+<style>
+:root{--ink:#17183b;--soft:#51547a;--mist:#eef0fa;--line:#d5d8ee;--deep:#2b2799;--indigo:#4a45d8;--teal:#0c7a72;--amber:#f0a22e;--disp:'Familjen Grotesk',sans-serif;--sans:'Libre Franklin',sans-serif}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{font:400 17px/1.6 var(--sans);color:var(--ink);background:#fff}
+h1,h2,h3{font-family:var(--disp);font-weight:700;line-height:1.08;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(2rem,4vw,3.1rem)}
+h3{font-size:1.4rem;letter-spacing:-.01em}
+p{text-wrap:pretty}
+a{color:var(--indigo);text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+.wrap{width:min(1200px,100% - 48px);margin-inline:auto}
+.sr,.skip:not(:focus){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.skip:focus{position:absolute;z-index:9;background:#fff;padding:12px}
+.btn{display:inline-block;font:600 1rem/1 var(--sans);padding:16px 24px;border:2px solid transparent;border-radius:4px;text-decoration:none;cursor:pointer}
+.amber{background:var(--amber);color:var(--ink)}.amber:hover{background:#ffb84d}
+.line{border-color:#8f8bf0;color:#fff}.line:hover{border-color:#fff}
+.light{background:#fff;color:var(--deep)}
+.dark{background:var(--ink);color:#fff}.dark:hover{background:var(--deep)}
+
+.top{background:var(--deep);color:#fff}
+.nav{display:flex;align-items:center;justify-content:space-between;padding-block:22px}
+.logo{display:inline-flex;align-items:center;gap:10px;font:700 1.35rem/1 var(--disp);color:inherit;text-decoration:none}
+.logo svg{width:32px;height:32px}
+.nav nav{display:flex;align-items:center;gap:32px}
+.nav nav a:not(.btn){color:#dcdbff;text-decoration:none;font-weight:500}
+.nav nav a:not(.btn):hover{color:#fff;text-decoration:underline}
+.nav .btn{padding:12px 18px}
+.menu{display:none;font:600 1rem var(--sans);color:#fff;background:none;border:2px solid #8f8bf0;border-radius:4px;padding:8px 14px}
+.hero{display:grid;grid-template-columns:1.08fr .92fr;gap:64px;align-items:center;padding-block:72px 104px}
+h1{font-size:clamp(2.5rem,5.2vw,4.3rem);line-height:1.0;letter-spacing:-.035em}
+.hero>div>p{font-size:1.2rem;color:#dcdbff;max-width:34em;margin:26px 0 34px}
+.cta{display:flex;gap:14px;flex-wrap:wrap}
+
+.sheet{background:var(--mist);color:var(--ink);box-shadow:14px 14px 0 #1d1a78}
+.fbar{display:flex;align-items:center;background:#fff;border-bottom:1px solid var(--line);font-size:.95rem}
+.fbar b{width:58px;text-align:center;font-weight:600;padding:12px 0;border-right:1px solid var(--line)}
+.fbar i{padding:0 14px;color:var(--soft)}
+.sheet table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.sheet td,.sheet th{border:1px solid var(--line);height:46px}
+.sheet thead td,.sheet thead th{height:28px}
+.sheet th{font-weight:500;font-size:.85rem;color:var(--soft);width:42px;text-align:center}
+.sheet thead th:last-child{width:130px}.sheet thead th:nth-child(2){width:auto}
+.sheet tbody td:nth-child(2){padding:0 14px;font-size:1rem;line-height:1.25}
+.sheet input,.sheet td button{display:block;width:100%;height:46px;border:0;padding:0 14px;text-align:right;font:500 1.05rem var(--sans);font-variant-numeric:tabular-nums;color:var(--ink);border-radius:0}
+.sheet input{background:#fff}.sheet td button{background:transparent;cursor:pointer}
+.sheet input:focus,.sheet td button:focus,.sheet .on{outline:3px solid var(--indigo);outline-offset:-2px}
+.sheet .gap td,.sheet .gap th{height:20px;font-size:.7rem}
+.total td{background:var(--amber);font-weight:600}
+.total td button{font:700 1.5rem var(--disp);height:60px}
+.hero .sheet>p{margin:0;padding:12px 16px;font-size:.95rem;color:var(--soft)}
+
+.proof{display:grid;grid-template-columns:1.08fr .92fr;gap:64px;align-items:center;padding-block:64px;border-bottom:1px solid var(--line)}
+.jss{font:500 1.5rem/1.25 var(--disp);display:flex;align-items:center;gap:24px}
+.jss strong{font-size:clamp(4rem,8vw,6.5rem);line-height:.85;letter-spacing:-.05em;color:var(--indigo)}
+.proof ul{list-style:none;display:grid;gap:8px;font-size:1.1rem}
+.proof li{display:flex}.proof li strong{flex:none;width:3.4em;font-variant-numeric:tabular-nums}
+
+section{padding-block:112px}
+.intro{max-width:720px;margin-bottom:52px}
+.intro p{font-size:1.15rem;color:var(--soft);margin-top:14px}
+article p{color:var(--soft);margin-top:8px;max-width:58ch}
+article svg{display:block;width:100%;height:auto;margin-bottom:22px}
+.lead canvas{display:block;width:100%;height:300px;margin-bottom:24px}
+.lead{margin-bottom:80px}
+.two,.three{display:grid;gap:72px 56px}
+.two{grid-template-columns:1fr 1fr}
+.three{grid-template-columns:repeat(3,1fr);margin-top:80px}
+.three svg{max-width:300px}
+
+#projects{padding-top:0}
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}
+.filters button{font:500 1rem var(--sans);color:var(--ink);background:var(--mist);border:0;border-radius:4px;padding:10px 16px;cursor:pointer}
+.filters button span{color:var(--soft);margin-left:4px}
+.filters button:hover{background:var(--line)}
+.filters [aria-pressed=true],.filters [aria-pressed=true]:hover{background:var(--deep);color:#fff}
+.filters [aria-pressed=true] span{color:#c9c7f5}
+.ledger{width:100%;border-collapse:collapse;text-align:left}
+.ledger thead th{font-weight:500;color:var(--soft);font-size:.95rem;padding:0 24px 10px 0;border-bottom:2px solid var(--ink)}
+.ledger tbody th,.ledger td{padding:17px 24px 17px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.ledger tbody th{font:600 1.15rem/1.35 var(--disp);width:31%}
+.ledger td{color:var(--soft)}
+.ledger .who{width:21%;color:var(--ink);padding-right:0}
+.ledger tr[hidden]{display:none}
+.more{margin-top:32px}
+
+.band{background:var(--mist)}
+.svc{display:grid;grid-template-columns:1fr 1fr;gap:44px 72px}
+.svc dt,.certs dt{font:700 1.35rem/1.2 var(--disp)}
+.svc dd{color:var(--soft);margin-top:8px;max-width:48ch}
+.svc .with{color:var(--teal);font-weight:500}
+.how{margin:104px 0 44px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:36px;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;border-top:4px solid var(--indigo);padding-top:18px}
+.steps h3::before{content:counter(s) ". "}
+.steps p{color:var(--soft);margin-top:8px}
+.tools a{color:var(--ink);text-decoration:none;display:block}
+.tools svg{display:block;width:100%;background:var(--mist);padding:28px;margin-bottom:20px}
+.tools h3{text-decoration:underline;text-decoration-color:var(--indigo);text-decoration-thickness:2px;text-underline-offset:.22em}
+.tools a:hover h3{color:var(--indigo)}
+.tools p{color:var(--soft);margin-top:10px}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:72px;padding-top:0}
+.about>div>p{margin-top:20px;color:var(--soft);font-size:1.1rem}
+.certs>div{display:grid;grid-template-columns:150px 1fr auto;gap:6px 20px;padding:16px 0;border-bottom:1px solid var(--line);font-size:.98rem}
+.certs dt{font-size:1.1rem}.certs dd{color:var(--soft)}.certs .yr{white-space:nowrap}
+.contact{background:var(--deep);color:#fff}
+.contact .wrap{display:grid;grid-template-columns:1fr 1fr;gap:72px}
+.contact p{color:#dcdbff;font-size:1.15rem;margin-top:20px;max-width:32em}
+form{display:grid;gap:18px;justify-items:start}
+form label{width:100%;font-weight:500}
+form input:not([type=hidden]),textarea{display:block;width:100%;margin-top:6px;padding:14px;font:400 1rem var(--sans);color:var(--ink);background:#fff;border:0;border-radius:4px;resize:vertical}
+footer{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between;padding-block:36px;color:var(--soft)}
+footer .logo{color:var(--deep)}
+footer nav{display:flex;flex-wrap:wrap;gap:8px 28px}
+
+@media(max-width:940px){
+ .hero,.proof,.about,.contact .wrap{grid-template-columns:1fr;gap:48px}
+ .hero{padding-block:40px 72px}.steps{grid-template-columns:1fr 1fr}
+ .three{grid-template-columns:1fr 1fr}
+}
+@media(max-width:700px){
+ body{font-size:16px}section{padding-block:76px}
+ .wrap{width:calc(100% - 40px)}
+ .menu{display:block}
+ .nav{flex-wrap:wrap}
+ .nav nav{display:none;width:100%;flex-direction:column;align-items:flex-start;gap:18px;padding-top:22px}
+ .nav nav.open{display:flex}
+ .sheet{box-shadow:8px 8px 0 #1d1a78;margin-right:8px}.sheet thead th:last-child{width:104px}
+ .sheet th{width:32px}.sheet input,.sheet td button{padding:0 10px}.total td button{font-size:1.25rem}
+ .proof{padding-block:48px}.jss{gap:18px;font-size:1.2rem}
+ .two,.three,.svc,.steps{grid-template-columns:1fr}
+ .three svg{max-width:240px}
+ .lead canvas{height:380px}.lead{margin-bottom:64px}.three{margin-top:64px}
+ .ledger thead{display:none}.ledger tr{display:block;padding:16px 0;border-bottom:1px solid var(--line)}
+ .ledger tbody th,.ledger td,.ledger .who{display:block;width:auto;border:0;padding:0 0 4px}
+ .certs>div{grid-template-columns:1fr auto}.certs dd:nth-of-type(1){grid-column:1/-1;grid-row:2}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
 </head>
 <body>
-
-<nav id="nav">
-  <div class="wrap nav-inner">
-    <a href="#" class="logo">
-      <svg class="logo-mark" viewBox="0 0 32 32" fill="none">
-        <circle cx="6" cy="16" r="4" fill="#4b48d6"/>
-        <circle cx="26" cy="7" r="3.4" fill="#0d9d92"/>
-        <circle cx="26" cy="25" r="3.4" fill="#e8971e"/>
-        <path d="M9.5 14.5 L22.8 8" stroke="#4b48d6" stroke-width="2" stroke-linecap="round"/>
-        <path d="M9.5 17.5 L22.8 24" stroke="#4b48d6" stroke-width="2" stroke-linecap="round"/>
-      </svg>
-      Fluxelerate
-    </a>
-    <div class="nav-links" id="navLinks">
-      <a href="#services">Services</a>
-      <a href="#process">Process</a>
-      <a href="#results">Results</a>
-      <a href="#certifications">Certifications</a>
-      <a href="#about">About</a>
-      <a href="/xray/">Excel X-Ray</a>
-      <a href="/roi/">ROI Calculator</a>
-      <a href="#contact" class="btn btn-primary nav-cta">Start a project</a>
-    </div>
-    <button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
-  </div>
-</nav>
-
-<header class="hero">
-  <div class="wrap hero-grid">
-    <div>
-      <span class="eyebrow">AI Automation Consultancy</span>
-      <h1>Your business processes, running <em>on autopilot</em></h1>
-      <p class="lead">Fluxelerate designs and builds AI-powered workflow automation, intelligent agents, and financial models that eliminate manual work — for companies across the US, UK, Australia, Canada, and beyond.</p>
-      <div class="hero-ctas">
-        <a href="#contact" class="btn btn-primary">Book a free consultation</a>
-        <a href="#results" class="btn btn-ghost">See client results</a>
-        <a href="/xray/" class="btn btn-ghost">Try Excel Formula X-Ray, free</a>
-        <a href="/roi/" class="btn btn-ghost">Automation ROI Calculator, free</a>
-      </div>
-      <div class="hero-note">Trusted delivery: <b>Top Rated Plus on Upwork · 94% Job Success</b></div>
-    </div>
-    <div class="canvas-card reveal">
-      <div class="canvas-bar"><span></span><span></span><span></span></div>
-      <svg class="flow-svg" viewBox="0 0 520 320" role="img" aria-label="Automation workflow diagram">
-        <!-- wires -->
-        <path class="wire" d="M118 70 C 175 70, 175 150, 232 150"/>
-        <path class="wire" d="M118 230 C 175 230, 175 150, 232 150"/>
-        <path class="wire" d="M338 150 C 380 150, 380 80, 412 80"/>
-        <path class="wire" d="M338 150 C 380 150, 380 224, 412 224"/>
-        <!-- pulses -->
-        <path class="pulse" stroke="#0d9d92" d="M118 70 C 175 70, 175 150, 232 150"/>
-        <path class="pulse" stroke="#e8971e" style="animation-delay:1.1s" d="M118 230 C 175 230, 175 150, 232 150"/>
-        <path class="pulse" stroke="#4b48d6" style="animation-delay:.5s" d="M338 150 C 380 150, 380 80, 412 80"/>
-        <path class="pulse" stroke="#4b48d6" style="animation-delay:1.7s" d="M338 150 C 380 150, 380 224, 412 224"/>
-        <!-- nodes -->
-        <g>
-          <rect x="28" y="42" width="90" height="56" rx="12" fill="#fff" stroke="#0d9d92" stroke-width="1.6"/>
-          <circle cx="52" cy="70" r="9" fill="#e6f6f4"/><path d="M48 70 l3 3 l6 -6" stroke="#0d9d92" stroke-width="1.8" fill="none"/>
-          <text class="node-label" x="66" y="67">Webhook</text>
-          <text class="node-sub" x="66" y="80">new lead</text>
-        </g>
-        <g>
-          <rect x="28" y="202" width="90" height="56" rx="12" fill="#fff" stroke="#e8971e" stroke-width="1.6"/>
-          <circle cx="52" cy="230" r="9" fill="#fdf3e2"/><path d="M47 230 h10 M52 225 v10" stroke="#e8971e" stroke-width="1.8"/>
-          <text class="node-label" x="66" y="227">Email</text>
-          <text class="node-sub" x="66" y="240">inbox parse</text>
-        </g>
-        <g>
-          <rect x="232" y="118" width="106" height="64" rx="12" fill="#f2f2fd" stroke="#4b48d6" stroke-width="1.8"/>
-          <circle cx="258" cy="150" r="10" fill="#fff"/><path d="M253 150 a5 5 0 1 0 10 0 a5 5 0 1 0 -10 0 M258 143 v-3 M258 160 v-3 M251 150 h-3 M268 150 h-3" stroke="#4b48d6" stroke-width="1.6" fill="none"/>
-          <text class="node-label" x="274" y="147">AI Agent</text>
-          <text class="node-sub" x="274" y="160">classify + draft</text>
-        </g>
-        <g>
-          <rect x="412" y="52" width="90" height="56" rx="12" fill="#fff" stroke="#4b48d6" stroke-width="1.6"/>
-          <circle cx="436" cy="80" r="9" fill="#eeeefc"/><rect x="431" y="75" width="10" height="10" rx="2" stroke="#4b48d6" fill="none" stroke-width="1.6"/>
-          <text class="node-label" x="450" y="77">CRM</text>
-          <text class="node-sub" x="450" y="90">update deal</text>
-        </g>
-        <g>
-          <rect x="412" y="196" width="90" height="56" rx="12" fill="#fff" stroke="#0d9d92" stroke-width="1.6"/>
-          <circle cx="436" cy="224" r="9" fill="#e6f6f4"/><path d="M431 221 h10 M431 224.5 h10 M431 228 h10" stroke="#0d9d92" stroke-width="1.4"/>
-          <text class="node-label" x="450" y="221">Report</text>
-          <text class="node-sub" x="450" y="234">live dashboard</text>
-        </g>
-      </svg>
-    </div>
-  </div>
+<a class="skip" href="#work">Skip to the work</a>
+<div class="top">
+<header class="nav wrap">
+  <a class="logo" href="/"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M9.5 14.5 22.8 8M9.5 17.5 22.8 24" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="6" cy="16" r="4.4" fill="currentColor"/><circle cx="26" cy="7" r="3.8" fill="#35c9bb"/><circle cx="26" cy="25" r="3.8" fill="#f0a22e"/></svg>Fluxelerate</a>
+  <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="links">Menu</button>
+  <nav id="links" aria-label="Main">
+    <a href="#work">Work</a><a href="#services">Services</a><a href="#tools">Free tools</a><a href="#about">About</a><a class="btn light" href="#contact">Start a project</a>
+  </nav>
 </header>
-
-<div class="stats wrap">
-  <div class="stats-strip reveal">
-    <div class="stat"><b data-count="75">0</b><span>Projects delivered</span></div>
-    <div class="stat"><b data-count="94" data-suffix="%">0</b><span>Job Success Score</span></div>
-    <div class="stat"><b data-count="60" data-suffix="+">0</b><span>Five-star reviews</span></div>
-    <div class="stat"><b data-count="10" data-suffix="+">0</b><span>Years experience</span></div>
+<section class="hero wrap">
+  <div>
+    <h1>Spreadsheets and workflows that do the work your team does by hand</h1>
+    <p>Financial models, Excel and Google Sheets systems, and automations in n8n, Make and Power Automate. Built by one senior consultant, for a fixed price.</p>
+    <div class="cta"><a class="btn amber" href="#contact">Start a project</a><a class="btn line" href="#work">See the work</a></div>
   </div>
+  <div class="sheet" id="sheet">
+    <div class="fbar"><b id="ref">B7</b><i>fx</i><output id="fx">=B5*B6</output></div>
+    <table>
+      <caption class="sr">Cost of manual work. Edit the hours and hourly cost.</caption>
+      <thead><tr><td></td><th scope="col">A</th><th scope="col">B</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">1</th><td><label for="b1">Building reports, hours a week</label></td><td><input id="b1" inputmode="decimal" value="6"></td></tr>
+      <tr><th scope="row">2</th><td><label for="b2">Copying data between apps</label></td><td><input id="b2" inputmode="decimal" value="5"></td></tr>
+      <tr><th scope="row">3</th><td><label for="b3">Fixing spreadsheet errors</label></td><td><input id="b3" inputmode="decimal" value="3"></td></tr>
+      <tr class="gap"><th scope="row">4</th><td></td><td></td></tr>
+      <tr><th scope="row">5</th><td>Hours a year</td><td><button type="button" id="b5" data-ref="B5" data-fx="=SUM(B1:B3)*52">728</button></td></tr>
+      <tr><th scope="row">6</th><td><label for="b6">Cost per hour, $</label></td><td><input id="b6" inputmode="decimal" value="30"></td></tr>
+      <tr class="total"><th scope="row">7</th><td>What it costs you a year</td><td><button type="button" id="b7" data-ref="B7" data-fx="=B5*B6">$21,840</button></td></tr>
+      </tbody>
+    </table>
+    <p>Type your own numbers in the white cells.</p>
+  </div>
+</section>
 </div>
 
-<section id="services">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <span class="eyebrow">What we build</span>
-      <h2>Automation that pays for itself</h2>
-      <p>Every engagement starts from a business problem, not a tool. We pick the right stack for the job and deliver systems your team actually uses.</p>
-    </div>
-    <div class="svc-grid">
-      <div class="svc reveal" style="--c:var(--indigo)">
-        <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 5V3M12 21v-2M5 12H3M21 12h-2M6.6 6.6 5.2 5.2M18.8 18.8l-1.4-1.4M17.4 6.6l1.4-1.4M5.2 18.8l1.4-1.4"/></svg></div>
-        <h3>AI Agents & LLM Workflows</h3>
-        <p>Intelligent agents that classify, draft, decide, and act — grounded in your data with RAG, tools, and human-in-the-loop controls.</p>
-        <div class="tools"><span>OpenAI</span><span>Claude</span><span>RAG</span><span>MCP</span></div>
-      </div>
-      <div class="svc reveal" style="--c:var(--teal)">
-        <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="4" width="7" height="7" rx="2"/><rect x="14" y="13" width="7" height="7" rx="2"/><path d="M10 7.5h5.5a2 2 0 0 1 2 2V13M14 16.5H8.5a2 2 0 0 1-2-2V11"/></svg></div>
-        <h3>Workflow Automation</h3>
-        <p>End-to-end pipelines connecting your CRM, inbox, sheets, and internal tools — with pagination, retries, and error handling built for production.</p>
-        <div class="tools"><span>n8n</span><span>Make.com</span><span>Zapier</span><span>Power Automate</span></div>
-      </div>
-      <div class="svc reveal" style="--c:var(--amber)">
-        <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><path d="M4 19V5M4 19h16"/><path d="M8 15l3.2-4 3 2.4L19 7"/></svg></div>
-        <h3>Financial Modeling & Excel</h3>
-        <p>Three-statement models, forecasts, pricing engines, and VBA-powered tools with the accuracy standards finance teams demand.</p>
-        <div class="tools"><span>Excel/VBA</span><span>Google Sheets</span><span>Apps Script</span><span>Python</span></div>
-      </div>
-      <div class="svc reveal" style="--c:var(--rose)">
-        <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="9"/></svg></div>
-        <h3>CRM & RevOps Automation</h3>
-        <p>HubSpot pipelines, lead scoring, email sequences, and reporting that keep sales and marketing running without manual updates.</p>
-        <div class="tools"><span>HubSpot</span><span>Supermetrics</span><span>APIs</span></div>
-      </div>
-      <div class="svc reveal" style="--c:var(--indigo)">
-        <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 21V9"/></svg></div>
-        <h3>Dashboards & Reporting</h3>
-        <p>Executive dashboards and automated reporting pipelines that turn scattered data into decisions — refreshed without anyone touching a spreadsheet.</p>
-        <div class="tools"><span>Sheets</span><span>Power BI</span><span>Data pipelines</span></div>
-      </div>
-      <div class="svc reveal" style="--c:var(--teal)">
-        <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><path d="M12 3l7 4v5c0 4.4-3 8.2-7 9-4-0.8-7-4.6-7-9V7z"/><path d="M9.2 12l2 2 3.6-3.8"/></svg></div>
-        <h3>Process Audit & Advisory</h3>
-        <p>Not sure where to start? We map your operations, find the highest-ROI automation opportunities, and hand you a prioritized roadmap.</p>
-        <div class="tools"><span>Audit</span><span>Roadmap</span><span>Training</span></div>
-      </div>
-    </div>
+<section class="proof wrap" aria-label="Track record">
+  <p class="jss"><strong>100%</strong> Job Success Score on Upwork, with the Top Rated Plus badge</p>
+  <ul><li><strong>80+</strong> Upwork projects completed</li><li><strong>60+</strong> five-star Upwork reviews</li><li><strong>~150</strong> Freelancer.com projects since 2020</li></ul>
+</section>
+
+<section id="work" class="wrap">
+  <div class="intro"><h2>Work, drawn to scale</h2><p>Every mark in these pictures stands for one real unit from the project. Client names stay private.</p></div>
+  <article class="lead">
+    <canvas id="dots" role="img" aria-label="3,544 dots, 50 of them amber"></canvas>
+    <div><h3>Pharmaceutical pricing engine</h3><p>One dot per product, 3,544 in all. The engine prices the full catalogue at 98.6% accuracy. The 50 amber dots are the other 1.4%.</p></div>
+  </article>
+  <div class="two">
+    <article><svg viewBox="0 0 415 132" role="img" aria-label="Grid of 21 columns and 3 rows"><rect x="0" y="0" width="15" height="40" fill="#4a45d8"/><rect x="20" y="0" width="15" height="40" fill="#4a45d8"/><rect x="40" y="0" width="15" height="40" fill="#4a45d8"/><rect x="60" y="0" width="15" height="40" fill="#4a45d8"/><rect x="80" y="0" width="15" height="40" fill="#4a45d8"/><rect x="100" y="0" width="15" height="40" fill="#4a45d8"/><rect x="120" y="0" width="15" height="40" fill="#4a45d8"/><rect x="140" y="0" width="15" height="40" fill="#4a45d8"/><rect x="160" y="0" width="15" height="40" fill="#4a45d8"/><rect x="180" y="0" width="15" height="40" fill="#4a45d8"/><rect x="200" y="0" width="15" height="40" fill="#4a45d8"/><rect x="220" y="0" width="15" height="40" fill="#4a45d8"/><rect x="240" y="0" width="15" height="40" fill="#4a45d8"/><rect x="260" y="0" width="15" height="40" fill="#4a45d8"/><rect x="280" y="0" width="15" height="40" fill="#4a45d8"/><rect x="300" y="0" width="15" height="40" fill="#4a45d8"/><rect x="320" y="0" width="15" height="40" fill="#4a45d8"/><rect x="340" y="0" width="15" height="40" fill="#4a45d8"/><rect x="360" y="0" width="15" height="40" fill="#4a45d8"/><rect x="380" y="0" width="15" height="40" fill="#4a45d8"/><rect x="400" y="0" width="15" height="40" fill="#4a45d8"/><rect x="0" y="46" width="15" height="40" fill="#0c8f86"/><rect x="20" y="46" width="15" height="40" fill="#0c8f86"/><rect x="40" y="46" width="15" height="40" fill="#0c8f86"/><rect x="60" y="46" width="15" height="40" fill="#0c8f86"/><rect x="80" y="46" width="15" height="40" fill="#0c8f86"/><rect x="100" y="46" width="15" height="40" fill="#0c8f86"/><rect x="120" y="46" width="15" height="40" fill="#0c8f86"/><rect x="140" y="46" width="15" height="40" fill="#0c8f86"/><rect x="160" y="46" width="15" height="40" fill="#0c8f86"/><rect x="180" y="46" width="15" height="40" fill="#0c8f86"/><rect x="200" y="46" width="15" height="40" fill="#0c8f86"/><rect x="220" y="46" width="15" height="40" fill="#0c8f86"/><rect x="240" y="46" width="15" height="40" fill="#0c8f86"/><rect x="260" y="46" width="15" height="40" fill="#0c8f86"/><rect x="280" y="46" width="15" height="40" fill="#0c8f86"/><rect x="300" y="46" width="15" height="40" fill="#0c8f86"/><rect x="320" y="46" width="15" height="40" fill="#0c8f86"/><rect x="340" y="46" width="15" height="40" fill="#0c8f86"/><rect x="360" y="46" width="15" height="40" fill="#0c8f86"/><rect x="380" y="46" width="15" height="40" fill="#0c8f86"/><rect x="400" y="46" width="15" height="40" fill="#0c8f86"/><rect x="0" y="92" width="15" height="40" fill="#f0a22e"/><rect x="20" y="92" width="15" height="40" fill="#f0a22e"/><rect x="40" y="92" width="15" height="40" fill="#f0a22e"/><rect x="60" y="92" width="15" height="40" fill="#f0a22e"/><rect x="80" y="92" width="15" height="40" fill="#f0a22e"/><rect x="100" y="92" width="15" height="40" fill="#f0a22e"/><rect x="120" y="92" width="15" height="40" fill="#f0a22e"/><rect x="140" y="92" width="15" height="40" fill="#f0a22e"/><rect x="160" y="92" width="15" height="40" fill="#f0a22e"/><rect x="180" y="92" width="15" height="40" fill="#f0a22e"/><rect x="200" y="92" width="15" height="40" fill="#f0a22e"/><rect x="220" y="92" width="15" height="40" fill="#f0a22e"/><rect x="240" y="92" width="15" height="40" fill="#f0a22e"/><rect x="260" y="92" width="15" height="40" fill="#f0a22e"/><rect x="280" y="92" width="15" height="40" fill="#f0a22e"/><rect x="300" y="92" width="15" height="40" fill="#f0a22e"/><rect x="320" y="92" width="15" height="40" fill="#f0a22e"/><rect x="340" y="92" width="15" height="40" fill="#f0a22e"/><rect x="360" y="92" width="15" height="40" fill="#f0a22e"/><rect x="380" y="92" width="15" height="40" fill="#f0a22e"/><rect x="400" y="92" width="15" height="40" fill="#f0a22e"/></svg><h3>21-year auto-lease model</h3><p>One column per year, one row per financial statement. All three stay linked, with vehicle values coming in from a live API.</p></article>
+    <article><svg viewBox="0 0 413 132" role="img" aria-label="26 tiles holding 1,624 dots"><rect x="0" y="0" width="29" height="64" fill="#e4e6fb"/><path d="M3.2 3.4h.01M8.8 3.4h.01M14.4 3.4h.01M20.0 3.4h.01M25.6 3.4h.01M3.2 8.1h.01M8.8 8.1h.01M14.4 8.1h.01M20.0 8.1h.01M25.6 8.1h.01M3.2 12.8h.01M8.8 12.8h.01M14.4 12.8h.01M20.0 12.8h.01M25.6 12.8h.01M3.2 17.5h.01M8.8 17.5h.01M14.4 17.5h.01M20.0 17.5h.01M25.6 17.5h.01M3.2 22.2h.01M8.8 22.2h.01M14.4 22.2h.01M20.0 22.2h.01M25.6 22.2h.01M3.2 26.9h.01M8.8 26.9h.01M14.4 26.9h.01M20.0 26.9h.01M25.6 26.9h.01M3.2 31.6h.01M8.8 31.6h.01M14.4 31.6h.01M20.0 31.6h.01M25.6 31.6h.01M3.2 36.3h.01M8.8 36.3h.01M14.4 36.3h.01M20.0 36.3h.01M25.6 36.3h.01M3.2 41.0h.01M8.8 41.0h.01M14.4 41.0h.01M20.0 41.0h.01M25.6 41.0h.01M3.2 45.7h.01M8.8 45.7h.01M14.4 45.7h.01M20.0 45.7h.01M25.6 45.7h.01M3.2 50.4h.01M8.8 50.4h.01M14.4 50.4h.01M20.0 50.4h.01M25.6 50.4h.01M3.2 55.1h.01M8.8 55.1h.01M14.4 55.1h.01M20.0 55.1h.01M25.6 55.1h.01M3.2 59.8h.01M8.8 59.8h.01M14.4 59.8h.01" stroke="#4a45d8" stroke-width="2.7" stroke-linecap="round"/><rect x="32" y="0" width="29" height="64" fill="#e4e6fb"/><path d="M35.2 3.4h.01M40.8 3.4h.01M46.4 3.4h.01M52.0 3.4h.01M57.6 3.4h.01M35.2 8.1h.01M40.8 8.1h.01M46.4 8.1h.01M52.0 8.1h.01M57.6 8.1h.01M35.2 12.8h.01M40.8 12.8h.01M46.4 12.8h.01M52.0 12.8h.01M57.6 12.8h.01M35.2 17.5h.01M40.8 17.5h.01M46.4 17.5h.01M52.0 17.5h.01M57.6 17.5h.01M35.2 22.2h.01M40.8 22.2h.01M46.4 22.2h.01M52.0 22.2h.01M57.6 22.2h.01M35.2 26.9h.01M40.8 26.9h.01M46.4 26.9h.01M52.0 26.9h.01M57.6 26.9h.01M35.2 31.6h.01M40.8 31.6h.01M46.4 31.6h.01M52.0 31.6h.01M57.6 31.6h.01M35.2 36.3h.01M40.8 36.3h.01M46.4 36.3h.01M52.0 36.3h.01M57.6 36.3h.01M35.2 41.0h.01M40.8 41.0h.01M46.4 41.0h.01M52.0 41.0h.01M57.6 41.0h.01M35.2 45.7h.01M40.8 45.7h.01M46.4 45.7h.01M52.0 45.7h.01M57.6 45.7h.01M35.2 50.4h.01M40.8 50.4h.01M46.4 50.4h.01M52.0 50.4h.01M57.6 50.4h.01M35.2 55.1h.01M40.8 55.1h.01M46.4 55.1h.01M52.0 55.1h.01M57.6 55.1h.01M35.2 59.8h.01M40.8 59.8h.01M46.4 59.8h.01" stroke="#4a45d8" stroke-width="2.7" stroke-linecap="round"/><rect x="64" y="0" width="29" height="64" fill="#e4e6fb"/><path d="M67.2 3.4h.01M72.8 3.4h.01M78.4 3.4h.01M84.0 3.4h.01M89.6 3.4h.01M67.2 8.1h.01M72.8 8.1h.01M78.4 8.1h.01M84.0 8.1h.01M89.6 8.1h.01M67.2 12.8h.01M72.8 12.8h.01M78.4 12.8h.01M84.0 12.8h.01M89.6 12.8h.01M67.2 17.5h.01M72.8 17.5h.01M78.4 17.5h.01M84.0 17.5h.01M89.6 17.5h.01M67.2 22.2h.01M72.8 22.2h.01M78.4 22.2h.01M84.0 22.2h.01M89.6 22.2h.01M67.2 26.9h.01M72.8 26.9h.01M78.4 26.9h.01M84.0 26.9h.01M89.6 26.9h.01M67.2 31.6h.01M72.8 31.6h.01M78.4 31.6h.01M84.0 31.6h.01M89.6 31.6h.01M67.2 36.3h.01M72.8 36.3h.01M78.4 36.3h.01M84.0 36.3h.01M89.6 36.3h.01M67.2 41.0h.01M72.8 41.0h.01M78.4 41.0h.01M84.0 41.0h.01M89.6 41.0h.01M67.2 45.7h.01M72.8 45.7h.01M78.4 45.7h.01M84.0 45.7h.01M89.6 45.7h.01M67.2 50.4h.01M72.8 50.4h.01M78.4 50.4h.01M84.0 50.4h.01M89.6 50.4h.01M67.2 55.1h.01M72.8 55.1h.01M78.4 55.1h.01M84.0 55.1h.01M89.6 55.1h.01M67.2 59.8h.01M72.8 59.8h.01M78.4 59.8h.01" stroke="#4a45d8" stroke-width="2.7" stroke-linecap="round"/><rect x="96" y="0" width="29" height="64" fill="#e4e6fb"/><path d="M99.2 3.4h.01M104.8 3.4h.01M110.4 3.4h.01M116.0 3.4h.01M121.6 3.4h.01M99.2 8.1h.01M104.8 8.1h.01M110.4 8.1h.01M116.0 8.1h.01M121.6 8.1h.01M99.2 12.8h.01M104.8 12.8h.01M110.4 12.8h.01M116.0 12.8h.01M121.6 12.8h.01M99.2 17.5h.01M104.8 17.5h.01M110.4 17.5h.01M116.0 17.5h.01M121.6 17.5h.01M99.2 22.2h.01M104.8 22.2h.01M110.4 22.2h.01M116.0 22.2h.01M121.6 22.2h.01M99.2 26.9h.01M104.8 26.9h.01M110.4 26.9h.01M116.0 26.9h.01M121.6 26.9h.01M99.2 31.6h.01M104.8 31.6h.01M110.4 31.6h.01M116.0 31.6h.01M121.6 31.6h.01M99.2 36.3h.01M104.8 36.3h.01M110.4 36.3h.01M116.0 36.3h.01M121.6 36.3h.01M99.2 41.0h.01M104.8 41.0h.01M110.4 41.0h.01M116.0 41.0h.01M121.6 41.0h.01M99.2 45.7h.01M104.8 45.7h.01M110.4 45.7h.01M116.0 45.7h.01M121.6 45.7h.01M99.2 50.4h.01M104.8 50.4h.01M110.4 50.4h.01M116.0 50.4h.01M121.6 50.4h.01M99.2 55.1h.01M104.8 55.1h.01M110.4 55.1h.01M116.0 55.1h.01M121.6 55.1h.01M99.2 59.8h.01M104.8 59.8h.01M110.4 59.8h.01" stroke="#4a45d8" stroke-width="2.7" stroke-linecap="round"/><rect x="128" y="0" width="29" height="64" fill="#e4e6fb"/><path d="M131.2 3.4h.01M136.8 3.4h.01M142.4 3.4h.01M148.0 3.4h.01M153.6 3.4h.01M131.2 8.1h.01M136.8 8.1h.01M142.4 8.1h.01M148.0 8.1h.01M153.6 8.1h.01M131.2 12.8h.01M136.8 12.8h.01M142.4 12.8h.01M148.0 12.8h.01M153.6 12.8h.01M131.2 17.5h.01M136.8 17.5h.01M142.4 17.5h.01M148.0 17.5h.01M153.6 17.5h.01M131.2 22.2h.01M136.8 22.2h.01M142.4 22.2h.01M148.0 22.2h.01M153.6 22.2h.01M131.2 26.9h.01M136.8 26.9h.01M142.4 26.9h.01M148.0 26.9h.01M153.6 26.9h.01M131.2 31.6h.01M136.8 31.6h.01M142.4 31.6h.01M148.0 31.6h.01M153.6 31.6h.01M131.2 36.3h.01M136.8 36.3h.01M142.4 36.3h.01M148.0 36.3h.01M153.6 36.3h.01M131.2 41.0h.01M136.8 41.0h.01M142.4 41.0h.01M148.0 41.0h.01M153.6 41.0h.01M131.2 45.7h.01M136.8 45.7h.01M142.4 45.7h.01M148.0 45.7h.01M153.6 45.7h.01M131.2 50.4h.01M136.8 50.4h.01M142.4 50.4h.01M148.0 50.4h.01M153.6 50.4h.01M131.2 55.1h.01M136.8 55.1h.01M142.4 55.1h.01M148.0 55.1h.01M153.6 55.1h.01M131.2 59.8h.01M136.8 59.8h.01M142.4 59.8h.01" stroke="#4a45d8" stroke-width="2.7" stroke-linecap="round"/><rect x="160" y="0" width="29" height="64" fill="#e4e6fb"/><path d="M163.2 3.4h.01M168.8 3.4h.01M174.4 3.4h.01M180.0 3.4h.01M185.6 3.4h.01M163.2 8.1h.01M168.8 8.1h.01M174.4 8.1h.01M180.0 8.1h.01M185.6 8.1h.01M163.2 12.8h.01M168.8 12.8h.01M174.4 12.8h.01M180.0 12.8h.01M185.6 12.8h.01M163.2 17.5h.01M168.8 17.5h.01M174.4 17.5h.01M180.0 17.5h.01M185.6 17.5h.01M163.2 22.2h.01M168.8 22.2h.01M174.4 22.2h.01M180.0 22.2h.01M185.6 22.2h.01M163.2 26.9h.01M168.8 26.9h.01M174.4 26.9h.01M180.0 26.9h.01M185.6 26.9h.01M163.2 31.6h.01M168.8 31.6h.01M174.4 31.6h.01M180.0 31.6h.01M185.6 31.6h.01M163.2 36.3h.01M168.8 36.3h.01M174.4 36.3h.01M180.0 36.3h.01M185.6 36.3h.01M163.2 41.0h.01M168.8 41.0h.01M174.4 41.0h.01M180.0 41.0h.01M185.6 41.0h.01M163.2 45.7h.01M168.8 45.7h.01M174.4 45.7h.01M180.0 45.7h.01M185.6 45.7h.01M163.2 50.4h.01M168.8 50.4h.01M174.4 50.4h.01M180.0 50.4h.01M185.6 50.4h.01M163.2 55.1h.01M168.8 55.1h.01M174.4 55.1h.01M180.0 55.1h.01M185.6 55.1h.01M163.2 59.8h.01M168.8 59.8h.01M174.4 59.8h.01" stroke="#4a45d8" stroke-width="2.7" stroke-linecap="round"/><rect x="192" y="0" width="29" height="64" fill="#e4e6fb"/><path d="M195.2 3.4h.01M200.8 3.4h.01M206.4 3.4h.01M212.0 3.4h.01M217.6 3.4h.01M195.2 8.1h.01M200.8 8.1h.01M206.4 8.1h.01M212.0 8.1h.01M217.6 8.1h.01M195.2 12.8h.01M200.8 12.8h.01M206.4 12.8h.01M212.0 12.8h.01M217.6 12.8h.01M195.2 17.5h.01M200.8 17.5h.01M206.4 17.5h.01M212.0 17.5h.01M217.6 17.5h.01M195.2 22.2h.01M200.8 22.2h.01M206.4 22.2h.01M212.0 22.2h.01M217.6 22.2h.01M195.2 26.9h.01M200.8 26.9h.01M206.4 26.9h.01M212.0 26.9h.01M217.6 26.9h.01M195.2 31.6h.01M200.8 31.6h.01M206.4 31.6h.01M212.0 31.6h.01M217.6 31.6h.01M195.2 36.3h.01M200.8 36.3h.01M206.4 36.3h.01M212.0 36.3h.01M217.6 36.3h.01M195.2 41.0h.01M200.8 41.0h.01M206.4 41.0h.01M212.0 41.0h.01M217.6 41.0h.01M195.2 45.7h.01M200.8 45.7h.01M206.4 45.7h.01M212.0 45.7h.01M217.6 45.7h.01M195.2 50.4h.01M200.8 50.4h.01M206.4 50.4h.01M212.0 50.4h.01M217.6 50.4h.01M195.2 55.1h.01M200.8 55.1h.01M206.4 55.1h.01M212.0 55.1h.01M217.6 55.1h.01M195.2 59.8h.01M200.8 59.8h.01M206.4 59.8h.01" stroke="#4a45d8" stroke-width="2.7" stroke-linecap="round"/><rect x="224" y="0" width="29" height="64" fill="#e4e6fb"/><path d="M227.2 3.4h.01M232.8 3.4h.01M238.4 3.4h.01M244.0 3.4h.01M249.6 3.4h.01M227.2 8.1h.01M232.8 8.1h.01M238.4 8.1h.01M244.0 8.1h.01M249.6 8.1h.01M227.2 12.8h.01M232.8 12.8h.01M238.4 12.8h.01M244.0 12.8h.01M249.6 12.8h.01M227.2 17.5h.01M232.8 17.5h.01M238.4 17.5h.01M244.0 17.5h.01M249.6 17.5h.01M227.2 22.2h.01M232.8 22.2h.01M238.4 22.2h.01M244.0 22.2h.01M249.6 22.2h.01M227.2 26.9h.01M232.8 26.9h.01M238.4 26.9h.01M244.0 26.9h.01M249.6 26.9h.01M227.2 31.6h.01M232.8 31.6h.01M238.4 31.6h.01M244.0 31.6h.01M249.6 31.6h.01M227.2 36.3h.01M232.8 36.3h.01M238.4 36.3h.01M244.0 36.3h.01M249.6 36.3h.01M227.2 41.0h.01M232.8 41.0h.01M238.4 41.0h.01M244.0 41.0h.01M249.6 41.0h.01M227.2 45.7h.01M232.8 45.7h.01M238.4 45.7h.01M244.0 45.7h.01M249.6 45.7h.01M227.2 50.4h.01M232.8 50.4h.01M238.4 50.4h.01M244.0 50.4h.01M249.6 50.4h.01M227.2 55.1h.01M232.8 55.1h.01M238.4 55.1h.01M244.0 55.1h.01M249.6 55.1h.01M227.2 59.8h.01M232.8 59.8h.01M238.4 59.8h.01" stroke="#4a45d8" stroke-width="2.7" stroke-linecap="round"/><rect x="256" y="0" width="29" height="64" fill="#e4e6fb"/><path d="M259.2 3.4h.01M264.8 3.4h.01M270.4 3.4h.01M276.0 3.4h.01M281.6 3.4h.01M259.2 8.1h.01M264.8 8.1h.01M270.4 8.1h.01M276.0 8.1h.01M281.6 8.1h.01M259.2 12.8h.01M264.8 12.8h.01M270.4 12.8h.01M276.0 12.8h.01M281.6 12.8h.01M259.2 17.5h.01M264.8 17.5h.01M270.4 17.5h.01M276.0 17.5h.01M281.6 17.5h.01M259.2 22.2h.01M264.8 22.2h.01M270.4 22.2h.01M276.0 22.2h.01M281.6 22.2h.01M259.2 26.9h.01M264.8 26.9h.01M270.4 26.9h.01M276.0 26.9h.01M281.6 26.9h.01M259.2 31.6h.01M264.8 31.6h.01M270.4 31.6h.01M276.0 31.6h.01M281.6 31.6h.01M259.2 36.3h.01M264.8 36.3h.01M270.4 36.3h.01M276.0 36.3h.01M281.6 36.3h.01M259.2 41.0h.01M264.8 41.0h.01M270.4 41.0h.01M276.0 41.0h.01M281.6 41.0h.01M259.2 45.7h.01M264.8 45.7h.01M270.4 45.7h.01M276.0 45.7h.01M281.6 45.7h.01M259.2 50.4h.01M264.8 50.4h.01M270.4 50.4h.01M276.0 50.4h.01M281.6 50.4h.01M259.2 55.1h.01M264.8 55.1h.01M270.4 55.1h.01M276.0 55.1h.01M281.6 55.1h.01M259.2 59.8h.01M264.8 59.8h.01M270.4 59.8h.01" stroke="#4a45d8" stroke-width="2.7" stroke-linecap="round"/><rect x="288" y="0" width="29" height="64" fill="#e4e6fb"/><path d="M291.2 3.4h.01M296.8 3.4h.01M302.4 3.4h.01M308.0 3.4h.01M313.6 3.4h.01M291.2 8.1h.01M296.8 8.1h.01M302.4 8.1h.01M308.0 8.1h.01M313.6 8.1h.01M291.2 12.8h.01M296.8 12.8h.01M302.4 12.8h.01M308.0 12.8h.01M313.6 12.8h.01M291.2 17.5h.01M296.8 17.5h.01M302.4 17.5h.01M308.0 17.5h.01M313.6 17.5h.01M291.2 22.2h.01M296.8 22.2h.01M302.4 22.2h.01M308.0 22.2h.01M313.6 22.2h.01M291.2 26.9h.01M296.8 26.9h.01M302.4 26.9h.01M308.0 26.9h.01M313.6 26.9h.01M291.2 31.6h.01M296.8 31.6h.01M302.4 31.6h.01M308.0 31.6h.01M313.6 31.6h.01M291.2 36.3h.01M296.8 36.3h.01M302.4 36.3h.01M308.0 36.3h.01M313.6 36.3h.01M291.2 41.0h.01M296.8 41.0h.01M302.4 41.0h.01M308.0 41.0h.01M313.6 41.0h.01M291.2 45.7h.01M296.8 45.7h.01M302.4 45.7h.01M308.0 45.7h.01M313.6 45.7h.01M291.2 50.4h.01M296.8 50.4h.01M302.4 50.4h.01M308.0 50.4h.01M313.6 50.4h.01M291.2 55.1h.01M296.8 55.1h.01M302.4 55.1h.01M308.0 55.1h.01M313.6 55.1h.01M291.2 59.8h.01M296.8 59.8h.01M302.4 59.8h.01" stroke="#4a45d8" stroke-width="2.7" stroke-linecap="round"/><rect x="320" y="0" width="29" height="64" fill="#e4e6fb"/><path d="M323.2 3.4h.01M328.8 3.4h.01M334.4 3.4h.01M340.0 3.4h.01M345.6 3.4h.01M323.2 8.1h.01M328.8 8.1h.01M334.4 8.1h.01M340.0 8.1h.01M345.6 8.1h.01M323.2 12.8h.01M328.8 12.8h.01M334.4 12.8h.01M340.0 12.8h.01M345.6 12.8h.01M323.2 17.5h.01M328.8 17.5h.01M334.4 17.5h.01M340.0 17.5h.01M345.6 17.5h.01M323.2 22.2h.01M328.8 22.2h.01M334.4 22.2h.01M340.0 22.2h.01M345.6 22.2h.01M323.2 26.9h.01M328.8 26.9h.01M334.4 26.9h.01M340.0 26.9h.01M345.6 26.9h.01M323.2 31.6h.01M328.8 31.6h.01M334.4 31.6h.01M340.0 31.6h.01M345.6 31.6h.01M323.2 36.3h.01M328.8 36.3h.01M334.4 36.3h.01M340.0 36.3h.01M345.6 36.3h.01M323.2 41.0h.01M328.8 41.0h.01M334.4 41.0h.01M340.0 41.0h.01M345.6 41.0h.01M323.2 45.7h.01M328.8 45.7h.01M334.4 45.7h.01M340.0 45.7h.01M345.6 45.7h.01M323.2 50.4h.01M328.8 50.4h.01M334.4 50.4h.01M340.0 50.4h.01M345.6 50.4h.01M323.2 55.1h.01M328.8 55.1h.01M334.4 55.1h.01M340.0 55.1h.01M345.6 55.1h.01M323.2 59.8h.01M328.8 59.8h.01M334.4 59.8h.01" stroke="#4a45d8" stroke-width="2.7" stroke-linecap="round"/><rect x="352" y="0" width="29" height="64" fill="#e4e6fb"/><path d="M355.2 3.4h.01M360.8 3.4h.01M366.4 3.4h.01M372.0 3.4h.01M377.6 3.4h.01M355.2 8.1h.01M360.8 8.1h.01M366.4 8.1h.01M372.0 8.1h.01M377.6 8.1h.01M355.2 12.8h.01M360.8 12.8h.01M366.4 12.8h.01M372.0 12.8h.01M377.6 12.8h.01M355.2 17.5h.01M360.8 17.5h.01M366.4 17.5h.01M372.0 17.5h.01M377.6 17.5h.01M355.2 22.2h.01M360.8 22.2h.01M366.4 22.2h.01M372.0 22.2h.01M377.6 22.2h.01M355.2 26.9h.01M360.8 26.9h.01M366.4 26.9h.01M372.0 26.9h.01M377.6 26.9h.01M355.2 31.6h.01M360.8 31.6h.01M366.4 31.6h.01M372.0 31.6h.01M377.6 31.6h.01M355.2 36.3h.01M360.8 36.3h.01M366.4 36.3h.01M372.0 36.3h.01M377.6 36.3h.01M355.2 41.0h.01M360.8 41.0h.01M366.4 41.0h.01M372.0 41.0h.01M377.6 41.0h.01M355.2 45.7h.01M360.8 45.7h.01M366.4 45.7h.01M372.0 45.7h.01M377.6 45.7h.01M355.2 50.4h.01M360.8 50.4h.01M366.4 50.4h.01M372.0 50.4h.01M377.6 50.4h.01M355.2 55.1h.01M360.8 55.1h.01M366.4 55.1h.01M372.0 55.1h.01M377.6 55.1h.01M355.2 59.8h.01M360.8 59.8h.01M366.4 59.8h.01" stroke="#4a45d8" stroke-width="2.7" stroke-linecap="round"/><rect x="384" y="0" width="29" height="64" fill="#e4e6fb"/><path d="M387.2 3.4h.01M392.8 3.4h.01M398.4 3.4h.01M404.0 3.4h.01M409.6 3.4h.01M387.2 8.1h.01M392.8 8.1h.01M398.4 8.1h.01M404.0 8.1h.01M409.6 8.1h.01M387.2 12.8h.01M392.8 12.8h.01M398.4 12.8h.01M404.0 12.8h.01M409.6 12.8h.01M387.2 17.5h.01M392.8 17.5h.01M398.4 17.5h.01M404.0 17.5h.01M409.6 17.5h.01M387.2 22.2h.01M392.8 22.2h.01M398.4 22.2h.01M404.0 22.2h.01M409.6 22.2h.01M387.2 26.9h.01M392.8 26.9h.01M398.4 26.9h.01M404.0 26.9h.01M409.6 26.9h.01M387.2 31.6h.01M392.8 31.6h.01M398.4 31.6h.01M404.0 31.6h.01M409.6 31.6h.01M387.2 36.3h.01M392.8 36.3h.01M398.4 36.3h.01M404.0 36.3h.01M409.6 36.3h.01M387.2 41.0h.01M392.8 41.0h.01M398.4 41.0h.01M404.0 41.0h.01M409.6 41.0h.01M387.2 45.7h.01M392.8 45.7h.01M398.4 45.7h.01M404.0 45.7h.01M409.6 45.7h.01M387.2 50.4h.01M392.8 50.4h.01M398.4 50.4h.01M404.0 50.4h.01M409.6 50.4h.01M387.2 55.1h.01M392.8 55.1h.01M398.4 55.1h.01M404.0 55.1h.01M409.6 55.1h.01M387.2 59.8h.01M392.8 59.8h.01" stroke="#4a45d8" stroke-width="2.7" stroke-linecap="round"/><rect x="0" y="68" width="29" height="64" fill="#e4e6fb"/><path d="M3.2 71.4h.01M8.8 71.4h.01M14.4 71.4h.01M20.0 71.4h.01M25.6 71.4h.01M3.2 76.1h.01M8.8 76.1h.01M14.4 76.1h.01M20.0 76.1h.01M25.6 76.1h.01M3.2 80.8h.01M8.8 80.8h.01M14.4 80.8h.01M20.0 80.8h.01M25.6 80.8h.01M3.2 85.5h.01M8.8 85.5h.01M14.4 85.5h.01M20.0 85.5h.01M25.6 85.5h.01M3.2 90.2h.01M8.8 90.2h.01M14.4 90.2h.01M20.0 90.2h.01M25.6 90.2h.01M3.2 94.9h.01M8.8 94.9h.01M14.4 94.9h.01M20.0 94.9h.01M25.6 94.9h.01M3.2 99.6h.01M8.8 99.6h.01M14.4 99.6h.01M20.0 99.6h.01M25.6 99.6h.01M3.2 104.3h.01M8.8 104.3h.01M14.4 104.3h.01M20.0 104.3h.01M25.6 104.3h.01M3.2 109.0h.01M8.8 109.0h.01M14.4 109.0h.01M20.0 109.0h.01M25.6 109.0h.01M3.2 113.7h.01M8.8 113.7h.01M14.4 113.7h.01M20.0 113.7h.01M25.6 113.7h.01M3.2 118.4h.01M8.8 118.4h.01M14.4 118.4h.01M20.0 118.4h.01M25.6 118.4h.01M3.2 123.1h.01M8.8 123.1h.01M14.4 123.1h.01M20.0 123.1h.01M25.6 123.1h.01M3.2 127.8h.01M8.8 127.8h.01" stroke="#4a45d8" stroke-width="2.7" stroke-linecap="round"/><rect x="32" y="68" width="29" height="64" fill="#e4e6fb"/><path d="M35.2 71.4h.01M40.8 71.4h.01M46.4 71.4h.01M52.0 71.4h.01M57.6 71.4h.01M35.2 76.1h.01M40.8 76.1h.01M46.4 76.1h.01M52.0 76.1h.01M57.6 76.1h.01M35.2 80.8h.01M40.8 80.8h.01M46.4 80.8h.01M52.0 80.8h.01M57.6 80.8h.01M35.2 85.5h.01M40.8 85.5h.01M46.4 85.5h.01M52.0 85.5h.01M57.6 85.5h.01M35.2 90.2h.01M40.8 90.2h.01M46.4 90.2h.01M52.0 90.2h.01M57.6 90.2h.01M35.2 94.9h.01M40.8 94.9h.01M46.4 94.9h.01M52.0 94.9h.01M57.6 94.9h.01M35.2 99.6h.01M40.8 99.6h.01M46.4 99.6h.01M52.0 99.6h.01M57.6 99.6h.01M35.2 104.3h.01M40.8 104.3h.01M46.4 104.3h.01M52.0 104.3h.01M57.6 104.3h.01M35.2 109.0h.01M40.8 109.0h.01M46.4 109.0h.01M52.0 109.0h.01M57.6 109.0h.01M35.2 113.7h.01M40.8 113.7h.01M46.4 113.7h.01M52.0 113.7h.01M57.6 113.7h.01M35.2 118.4h.01M40.8 118.4h.01M46.4 118.4h.01M52.0 118.4h.01M57.6 118.4h.01M35.2 123.1h.01M40.8 123.1h.01M46.4 123.1h.01M52.0 123.1h.01M57.6 123.1h.01M35.2 127.8h.01M40.8 127.8h.01" stroke="#4a45d8" stroke-width="2.7" stroke-linecap="round"/><rect x="64" y="68" width="29" height="64" fill="#e4e6fb"/><path d="M67.2 71.4h.01M72.8 71.4h.01M78.4 71.4h.01M84.0 71.4h.01M89.6 71.4h.01M67.2 76.1h.01M72.8 76.1h.01M78.4 76.1h.01M84.0 76.1h.01M89.6 76.1h.01M67.2 80.8h.01M72.8 80.8h.01M78.4 80.8h.01M84.0 80.8h.01M89.6 80.8h.01M67.2 85.5h.01M72.8 85.5h.01M78.4 85.5h.01M84.0 85.5h.01M89.6 85.5h.01M67.2 90.2h.01M72.8 90.2h.01M78.4 90.2h.01M84.0 90.2h.01M89.6 90.2h.01M67.2 94.9h.01M72.8 94.9h.01M78.4 94.9h.01M84.0 94.9h.01M89.6 94.9h.01M67.2 99.6h.01M72.8 99.6h.01M78.4 99.6h.01M84.0 99.6h.01M89.6 99.6h.01M67.2 104.3h.01M72.8 104.3h.01M78.4 104.3h.01M84.0 104.3h.01M89.6 104.3h.01M67.2 109.0h.01M72.8 109.0h.01M78.4 109.0h.01M84.0 109.0h.01M89.6 109.0h.01M67.2 113.7h.01M72.8 113.7h.01M78.4 113.7h.01M84.0 113.7h.01M89.6 113.7h.01M67.2 118.4h.01M72.8 118.4h.01M78.4 118.4h.01M84.0 118.4h.01M89.6 118.4h.01M67.2 123.1h.01M72.8 123.1h.01M78.4 123.1h.01M84.0 123.1h.01M89.6 123.1h.01M67.2 127.8h.01M72.8 127.8h.01" stroke="#4a45d8" stroke-width="2.7" stroke-linecap="round"/><rect x="96" y="68" width="29" height="64" fill="#e4e6fb"/><path d="M99.2 71.4h.01M104.8 71.4h.01M110.4 71.4h.01M116.0 71.4h.01M121.6 71.4h.01M99.2 76.1h.01M104.8 76.1h.01M110.4 76.1h.01M116.0 76.1h.01M121.6 76.1h.01M99.2 80.8h.01M104.8 80.8h.01M110.4 80.8h.01M116.0 80.8h.01M121.6 80.8h.01M99.2 85.5h.01M104.8 85.5h.01M110.4 85.5h.01M116.0 85.5h.01M121.6 85.5h.01M99.2 90.2h.01M104.8 90.2h.01M110.4 90.2h.01M116.0 90.2h.01M121.6 90.2h.01M99.2 94.9h.01M104.8 94.9h.01M110.4 94.9h.01M116.0 94.9h.01M121.6 94.9h.01M99.2 99.6h.01M104.8 99.6h.01M110.4 99.6h.01M116.0 99.6h.01M121.6 99.6h.01M99.2 104.3h.01M104.8 104.3h.01M110.4 104.3h.01M116.0 104.3h.01M121.6 104.3h.01M99.2 109.0h.01M104.8 109.0h.01M110.4 109.0h.01M116.0 109.0h.01M121.6 109.0h.01M99.2 113.7h.01M104.8 113.7h.01M110.4 113.7h.01M116.0 113.7h.01M121.6 113.7h.01M99.2 118.4h.01M104.8 118.4h.01M110.4 118.4h.01M116.0 118.4h.01M121.6 118.4h.01M99.2 123.1h.01M104.8 123.1h.01M110.4 123.1h.01M116.0 123.1h.01M121.6 123.1h.01M99.2 127.8h.01M104.8 127.8h.01" stroke="#4a45d8" stroke-width="2.7" stroke-linecap="round"/><rect x="128" y="68" width="29" height="64" fill="#e4e6fb"/><path d="M131.2 71.4h.01M136.8 71.4h.01M142.4 71.4h.01M148.0 71.4h.01M153.6 71.4h.01M131.2 76.1h.01M136.8 76.1h.01M142.4 76.1h.01M148.0 76.1h.01M153.6 76.1h.01M131.2 80.8h.01M136.8 80.8h.01M142.4 80.8h.01M148.0 80.8h.01M153.6 80.8h.01M131.2 85.5h.01M136.8 85.5h.01M142.4 85.5h.01M148.0 85.5h.01M153.6 85.5h.01M131.2 90.2h.01M136.8 90.2h.01M142.4 90.2h.01M148.0 90.2h.01M153.6 90.2h.01M131.2 94.9h.01M136.8 94.9h.01M142.4 94.9h.01M148.0 94.9h.01M153.6 94.9h.01M131.2 99.6h.01M136.8 99.6h.01M142.4 99.6h.01M148.0 99.6h.01M153.6 99.6h.01M131.2 104.3h.01M136.8 104.3h.01M142.4 104.3h.01M148.0 104.3h.01M153.6 104.3h.01M131.2 109.0h.01M136.8 109.0h.01M142.4 109.0h.01M148.0 109.0h.01M153.6 109.0h.01M131.2 113.7h.01M136.8 113.7h.01M142.4 113.7h.01M148.0 113.7h.01M153.6 113.7h.01M131.2 118.4h.01M136.8 118.4h.01M142.4 118.4h.01M148.0 118.4h.01M153.6 118.4h.01M131.2 123.1h.01M136.8 123.1h.01M142.4 123.1h.01M148.0 123.1h.01M153.6 123.1h.01M131.2 127.8h.01M136.8 127.8h.01" stroke="#4a45d8" stroke-width="2.7" stroke-linecap="round"/><rect x="160" y="68" width="29" height="64" fill="#e4e6fb"/><path d="M163.2 71.4h.01M168.8 71.4h.01M174.4 71.4h.01M180.0 71.4h.01M185.6 71.4h.01M163.2 76.1h.01M168.8 76.1h.01M174.4 76.1h.01M180.0 76.1h.01M185.6 76.1h.01M163.2 80.8h.01M168.8 80.8h.01M174.4 80.8h.01M180.0 80.8h.01M185.6 80.8h.01M163.2 85.5h.01M168.8 85.5h.01M174.4 85.5h.01M180.0 85.5h.01M185.6 85.5h.01M163.2 90.2h.01M168.8 90.2h.01M174.4 90.2h.01M180.0 90.2h.01M185.6 90.2h.01M163.2 94.9h.01M168.8 94.9h.01M174.4 94.9h.01M180.0 94.9h.01M185.6 94.9h.01M163.2 99.6h.01M168.8 99.6h.01M174.4 99.6h.01M180.0 99.6h.01M185.6 99.6h.01M163.2 104.3h.01M168.8 104.3h.01M174.4 104.3h.01M180.0 104.3h.01M185.6 104.3h.01M163.2 109.0h.01M168.8 109.0h.01M174.4 109.0h.01M180.0 109.0h.01M185.6 109.0h.01M163.2 113.7h.01M168.8 113.7h.01M174.4 113.7h.01M180.0 113.7h.01M185.6 113.7h.01M163.2 118.4h.01M168.8 118.4h.01M174.4 118.4h.01M180.0 118.4h.01M185.6 118.4h.01M163.2 123.1h.01M168.8 123.1h.01M174.4 123.1h.01M180.0 123.1h.01M185.6 123.1h.01M163.2 127.8h.01M168.8 127.8h.01" stroke="#4a45d8" stroke-width="2.7" stroke-linecap="round"/><rect x="192" y="68" width="29" height="64" fill="#e4e6fb"/><path d="M195.2 71.4h.01M200.8 71.4h.01M206.4 71.4h.01M212.0 71.4h.01M217.6 71.4h.01M195.2 76.1h.01M200.8 76.1h.01M206.4 76.1h.01M212.0 76.1h.01M217.6 76.1h.01M195.2 80.8h.01M200.8 80.8h.01M206.4 80.8h.01M212.0 80.8h.01M217.6 80.8h.01M195.2 85.5h.01M200.8 85.5h.01M206.4 85.5h.01M212.0 85.5h.01M217.6 85.5h.01M195.2 90.2h.01M200.8 90.2h.01M206.4 90.2h.01M212.0 90.2h.01M217.6 90.2h.01M195.2 94.9h.01M200.8 94.9h.01M206.4 94.9h.01M212.0 94.9h.01M217.6 94.9h.01M195.2 99.6h.01M200.8 99.6h.01M206.4 99.6h.01M212.0 99.6h.01M217.6 99.6h.01M195.2 104.3h.01M200.8 104.3h.01M206.4 104.3h.01M212.0 104.3h.01M217.6 104.3h.01M195.2 109.0h.01M200.8 109.0h.01M206.4 109.0h.01M212.0 109.0h.01M217.6 109.0h.01M195.2 113.7h.01M200.8 113.7h.01M206.4 113.7h.01M212.0 113.7h.01M217.6 113.7h.01M195.2 118.4h.01M200.8 118.4h.01M206.4 118.4h.01M212.0 118.4h.01M217.6 118.4h.01M195.2 123.1h.01M200.8 123.1h.01M206.4 123.1h.01M212.0 123.1h.01M217.6 123.1h.01M195.2 127.8h.01M200.8 127.8h.01" stroke="#4a45d8" stroke-width="2.7" stroke-linecap="round"/><rect x="224" y="68" width="29" height="64" fill="#e4e6fb"/><path d="M227.2 71.4h.01M232.8 71.4h.01M238.4 71.4h.01M244.0 71.4h.01M249.6 71.4h.01M227.2 76.1h.01M232.8 76.1h.01M238.4 76.1h.01M244.0 76.1h.01M249.6 76.1h.01M227.2 80.8h.01M232.8 80.8h.01M238.4 80.8h.01M244.0 80.8h.01M249.6 80.8h.01M227.2 85.5h.01M232.8 85.5h.01M238.4 85.5h.01M244.0 85.5h.01M249.6 85.5h.01M227.2 90.2h.01M232.8 90.2h.01M238.4 90.2h.01M244.0 90.2h.01M249.6 90.2h.01M227.2 94.9h.01M232.8 94.9h.01M238.4 94.9h.01M244.0 94.9h.01M249.6 94.9h.01M227.2 99.6h.01M232.8 99.6h.01M238.4 99.6h.01M244.0 99.6h.01M249.6 99.6h.01M227.2 104.3h.01M232.8 104.3h.01M238.4 104.3h.01M244.0 104.3h.01M249.6 104.3h.01M227.2 109.0h.01M232.8 109.0h.01M238.4 109.0h.01M244.0 109.0h.01M249.6 109.0h.01M227.2 113.7h.01M232.8 113.7h.01M238.4 113.7h.01M244.0 113.7h.01M249.6 113.7h.01M227.2 118.4h.01M232.8 118.4h.01M238.4 118.4h.01M244.0 118.4h.01M249.6 118.4h.01M227.2 123.1h.01M232.8 123.1h.01M238.4 123.1h.01M244.0 123.1h.01M249.6 123.1h.01M227.2 127.8h.01M232.8 127.8h.01" stroke="#4a45d8" stroke-width="2.7" stroke-linecap="round"/><rect x="256" y="68" width="29" height="64" fill="#e4e6fb"/><path d="M259.2 71.4h.01M264.8 71.4h.01M270.4 71.4h.01M276.0 71.4h.01M281.6 71.4h.01M259.2 76.1h.01M264.8 76.1h.01M270.4 76.1h.01M276.0 76.1h.01M281.6 76.1h.01M259.2 80.8h.01M264.8 80.8h.01M270.4 80.8h.01M276.0 80.8h.01M281.6 80.8h.01M259.2 85.5h.01M264.8 85.5h.01M270.4 85.5h.01M276.0 85.5h.01M281.6 85.5h.01M259.2 90.2h.01M264.8 90.2h.01M270.4 90.2h.01M276.0 90.2h.01M281.6 90.2h.01M259.2 94.9h.01M264.8 94.9h.01M270.4 94.9h.01M276.0 94.9h.01M281.6 94.9h.01M259.2 99.6h.01M264.8 99.6h.01M270.4 99.6h.01M276.0 99.6h.01M281.6 99.6h.01M259.2 104.3h.01M264.8 104.3h.01M270.4 104.3h.01M276.0 104.3h.01M281.6 104.3h.01M259.2 109.0h.01M264.8 109.0h.01M270.4 109.0h.01M276.0 109.0h.01M281.6 109.0h.01M259.2 113.7h.01M264.8 113.7h.01M270.4 113.7h.01M276.0 113.7h.01M281.6 113.7h.01M259.2 118.4h.01M264.8 118.4h.01M270.4 118.4h.01M276.0 118.4h.01M281.6 118.4h.01M259.2 123.1h.01M264.8 123.1h.01M270.4 123.1h.01M276.0 123.1h.01M281.6 123.1h.01M259.2 127.8h.01M264.8 127.8h.01" stroke="#4a45d8" stroke-width="2.7" stroke-linecap="round"/><rect x="288" y="68" width="29" height="64" fill="#e4e6fb"/><path d="M291.2 71.4h.01M296.8 71.4h.01M302.4 71.4h.01M308.0 71.4h.01M313.6 71.4h.01M291.2 76.1h.01M296.8 76.1h.01M302.4 76.1h.01M308.0 76.1h.01M313.6 76.1h.01M291.2 80.8h.01M296.8 80.8h.01M302.4 80.8h.01M308.0 80.8h.01M313.6 80.8h.01M291.2 85.5h.01M296.8 85.5h.01M302.4 85.5h.01M308.0 85.5h.01M313.6 85.5h.01M291.2 90.2h.01M296.8 90.2h.01M302.4 90.2h.01M308.0 90.2h.01M313.6 90.2h.01M291.2 94.9h.01M296.8 94.9h.01M302.4 94.9h.01M308.0 94.9h.01M313.6 94.9h.01M291.2 99.6h.01M296.8 99.6h.01M302.4 99.6h.01M308.0 99.6h.01M313.6 99.6h.01M291.2 104.3h.01M296.8 104.3h.01M302.4 104.3h.01M308.0 104.3h.01M313.6 104.3h.01M291.2 109.0h.01M296.8 109.0h.01M302.4 109.0h.01M308.0 109.0h.01M313.6 109.0h.01M291.2 113.7h.01M296.8 113.7h.01M302.4 113.7h.01M308.0 113.7h.01M313.6 113.7h.01M291.2 118.4h.01M296.8 118.4h.01M302.4 118.4h.01M308.0 118.4h.01M313.6 118.4h.01M291.2 123.1h.01M296.8 123.1h.01M302.4 123.1h.01M308.0 123.1h.01M313.6 123.1h.01M291.2 127.8h.01M296.8 127.8h.01" stroke="#4a45d8" stroke-width="2.7" stroke-linecap="round"/><rect x="320" y="68" width="29" height="64" fill="#e4e6fb"/><path d="M323.2 71.4h.01M328.8 71.4h.01M334.4 71.4h.01M340.0 71.4h.01M345.6 71.4h.01M323.2 76.1h.01M328.8 76.1h.01M334.4 76.1h.01M340.0 76.1h.01M345.6 76.1h.01M323.2 80.8h.01M328.8 80.8h.01M334.4 80.8h.01M340.0 80.8h.01M345.6 80.8h.01M323.2 85.5h.01M328.8 85.5h.01M334.4 85.5h.01M340.0 85.5h.01M345.6 85.5h.01M323.2 90.2h.01M328.8 90.2h.01M334.4 90.2h.01M340.0 90.2h.01M345.6 90.2h.01M323.2 94.9h.01M328.8 94.9h.01M334.4 94.9h.01M340.0 94.9h.01M345.6 94.9h.01M323.2 99.6h.01M328.8 99.6h.01M334.4 99.6h.01M340.0 99.6h.01M345.6 99.6h.01M323.2 104.3h.01M328.8 104.3h.01M334.4 104.3h.01M340.0 104.3h.01M345.6 104.3h.01M323.2 109.0h.01M328.8 109.0h.01M334.4 109.0h.01M340.0 109.0h.01M345.6 109.0h.01M323.2 113.7h.01M328.8 113.7h.01M334.4 113.7h.01M340.0 113.7h.01M345.6 113.7h.01M323.2 118.4h.01M328.8 118.4h.01M334.4 118.4h.01M340.0 118.4h.01M345.6 118.4h.01M323.2 123.1h.01M328.8 123.1h.01M334.4 123.1h.01M340.0 123.1h.01M345.6 123.1h.01M323.2 127.8h.01M328.8 127.8h.01" stroke="#4a45d8" stroke-width="2.7" stroke-linecap="round"/><rect x="352" y="68" width="29" height="64" fill="#e4e6fb"/><path d="M355.2 71.4h.01M360.8 71.4h.01M366.4 71.4h.01M372.0 71.4h.01M377.6 71.4h.01M355.2 76.1h.01M360.8 76.1h.01M366.4 76.1h.01M372.0 76.1h.01M377.6 76.1h.01M355.2 80.8h.01M360.8 80.8h.01M366.4 80.8h.01M372.0 80.8h.01M377.6 80.8h.01M355.2 85.5h.01M360.8 85.5h.01M366.4 85.5h.01M372.0 85.5h.01M377.6 85.5h.01M355.2 90.2h.01M360.8 90.2h.01M366.4 90.2h.01M372.0 90.2h.01M377.6 90.2h.01M355.2 94.9h.01M360.8 94.9h.01M366.4 94.9h.01M372.0 94.9h.01M377.6 94.9h.01M355.2 99.6h.01M360.8 99.6h.01M366.4 99.6h.01M372.0 99.6h.01M377.6 99.6h.01M355.2 104.3h.01M360.8 104.3h.01M366.4 104.3h.01M372.0 104.3h.01M377.6 104.3h.01M355.2 109.0h.01M360.8 109.0h.01M366.4 109.0h.01M372.0 109.0h.01M377.6 109.0h.01M355.2 113.7h.01M360.8 113.7h.01M366.4 113.7h.01M372.0 113.7h.01M377.6 113.7h.01M355.2 118.4h.01M360.8 118.4h.01M366.4 118.4h.01M372.0 118.4h.01M377.6 118.4h.01M355.2 123.1h.01M360.8 123.1h.01M366.4 123.1h.01M372.0 123.1h.01M377.6 123.1h.01M355.2 127.8h.01M360.8 127.8h.01" stroke="#4a45d8" stroke-width="2.7" stroke-linecap="round"/><rect x="384" y="68" width="29" height="64" fill="#e4e6fb"/><path d="M387.2 71.4h.01M392.8 71.4h.01M398.4 71.4h.01M404.0 71.4h.01M409.6 71.4h.01M387.2 76.1h.01M392.8 76.1h.01M398.4 76.1h.01M404.0 76.1h.01M409.6 76.1h.01M387.2 80.8h.01M392.8 80.8h.01M398.4 80.8h.01M404.0 80.8h.01M409.6 80.8h.01M387.2 85.5h.01M392.8 85.5h.01M398.4 85.5h.01M404.0 85.5h.01M409.6 85.5h.01M387.2 90.2h.01M392.8 90.2h.01M398.4 90.2h.01M404.0 90.2h.01M409.6 90.2h.01M387.2 94.9h.01M392.8 94.9h.01M398.4 94.9h.01M404.0 94.9h.01M409.6 94.9h.01M387.2 99.6h.01M392.8 99.6h.01M398.4 99.6h.01M404.0 99.6h.01M409.6 99.6h.01M387.2 104.3h.01M392.8 104.3h.01M398.4 104.3h.01M404.0 104.3h.01M409.6 104.3h.01M387.2 109.0h.01M392.8 109.0h.01M398.4 109.0h.01M404.0 109.0h.01M409.6 109.0h.01M387.2 113.7h.01M392.8 113.7h.01M398.4 113.7h.01M404.0 113.7h.01M409.6 113.7h.01M387.2 118.4h.01M392.8 118.4h.01M398.4 118.4h.01M404.0 118.4h.01M409.6 118.4h.01M387.2 123.1h.01M392.8 123.1h.01M398.4 123.1h.01M404.0 123.1h.01M409.6 123.1h.01M387.2 127.8h.01M392.8 127.8h.01" stroke="#4a45d8" stroke-width="2.7" stroke-linecap="round"/></svg><h3>Sales control tower</h3><p>One tile per region, one dot per formula. Leadership reads 26 regions from a single dashboard.</p></article>
+  </div>
+  <div class="three">
+    <article><svg viewBox="0 0 200 200" role="img" aria-label="21 concentric rings"><circle cx="100" cy="100" r="8.0" fill="none" stroke="#4a45d8" stroke-width="1.5"/><circle cx="100" cy="100" r="12.4" fill="none" stroke="#4a45d8" stroke-width="1.5"/><circle cx="100" cy="100" r="16.8" fill="none" stroke="#4a45d8" stroke-width="1.5"/><circle cx="100" cy="100" r="21.2" fill="none" stroke="#4a45d8" stroke-width="1.5"/><circle cx="100" cy="100" r="25.6" fill="none" stroke="#4a45d8" stroke-width="1.5"/><circle cx="100" cy="100" r="30.0" fill="none" stroke="#4a45d8" stroke-width="1.5"/><circle cx="100" cy="100" r="34.4" fill="none" stroke="#4a45d8" stroke-width="1.5"/><circle cx="100" cy="100" r="38.8" fill="none" stroke="#4a45d8" stroke-width="1.5"/><circle cx="100" cy="100" r="43.2" fill="none" stroke="#4a45d8" stroke-width="1.5"/><circle cx="100" cy="100" r="47.6" fill="none" stroke="#4a45d8" stroke-width="1.5"/><circle cx="100" cy="100" r="52.0" fill="none" stroke="#4a45d8" stroke-width="1.5"/><circle cx="100" cy="100" r="56.4" fill="none" stroke="#4a45d8" stroke-width="1.5"/><circle cx="100" cy="100" r="60.8" fill="none" stroke="#4a45d8" stroke-width="1.5"/><circle cx="100" cy="100" r="65.2" fill="none" stroke="#4a45d8" stroke-width="1.5"/><circle cx="100" cy="100" r="69.6" fill="none" stroke="#4a45d8" stroke-width="1.5"/><circle cx="100" cy="100" r="74.0" fill="none" stroke="#4a45d8" stroke-width="1.5"/><circle cx="100" cy="100" r="78.4" fill="none" stroke="#4a45d8" stroke-width="1.5"/><circle cx="100" cy="100" r="82.8" fill="none" stroke="#4a45d8" stroke-width="1.5"/><circle cx="100" cy="100" r="87.2" fill="none" stroke="#4a45d8" stroke-width="1.5"/><circle cx="100" cy="100" r="91.6" fill="none" stroke="#4a45d8" stroke-width="1.5"/><circle cx="100" cy="100" r="96.0" fill="none" stroke="#f0a22e" stroke-width="2.6"/></svg><h3>Strategy backtesting system</h3><p>One ring per year of market data, 2005 to 2025. Failed companies are included, so the results are not flattered.</p></article>
+    <article><svg viewBox="0 0 200 200" role="img" aria-label="178 small pages"><rect x="0.5" y="0.5" width="9.5" height="13" fill="#bfe3df"/><rect x="13.0" y="0.5" width="9.5" height="13" fill="#0c8f86"/><rect x="25.5" y="0.5" width="9.5" height="13" fill="#bfe3df"/><rect x="38.0" y="0.5" width="9.5" height="13" fill="#0c8f86"/><rect x="50.5" y="0.5" width="9.5" height="13" fill="#bfe3df"/><rect x="63.0" y="0.5" width="9.5" height="13" fill="#0c8f86"/><rect x="75.5" y="0.5" width="9.5" height="13" fill="#bfe3df"/><rect x="88.0" y="0.5" width="9.5" height="13" fill="#0c8f86"/><rect x="100.5" y="0.5" width="9.5" height="13" fill="#bfe3df"/><rect x="113.0" y="0.5" width="9.5" height="13" fill="#0c8f86"/><rect x="125.5" y="0.5" width="9.5" height="13" fill="#bfe3df"/><rect x="138.0" y="0.5" width="9.5" height="13" fill="#0c8f86"/><rect x="150.5" y="0.5" width="9.5" height="13" fill="#bfe3df"/><rect x="163.0" y="0.5" width="9.5" height="13" fill="#0c8f86"/><rect x="175.5" y="0.5" width="9.5" height="13" fill="#bfe3df"/><rect x="188.0" y="0.5" width="9.5" height="13" fill="#0c8f86"/><rect x="0.5" y="17.1" width="9.5" height="13" fill="#bfe3df"/><rect x="13.0" y="17.1" width="9.5" height="13" fill="#0c8f86"/><rect x="25.5" y="17.1" width="9.5" height="13" fill="#bfe3df"/><rect x="38.0" y="17.1" width="9.5" height="13" fill="#0c8f86"/><rect x="50.5" y="17.1" width="9.5" height="13" fill="#bfe3df"/><rect x="63.0" y="17.1" width="9.5" height="13" fill="#0c8f86"/><rect x="75.5" y="17.1" width="9.5" height="13" fill="#bfe3df"/><rect x="88.0" y="17.1" width="9.5" height="13" fill="#0c8f86"/><rect x="100.5" y="17.1" width="9.5" height="13" fill="#bfe3df"/><rect x="113.0" y="17.1" width="9.5" height="13" fill="#0c8f86"/><rect x="125.5" y="17.1" width="9.5" height="13" fill="#bfe3df"/><rect x="138.0" y="17.1" width="9.5" height="13" fill="#0c8f86"/><rect x="150.5" y="17.1" width="9.5" height="13" fill="#bfe3df"/><rect x="163.0" y="17.1" width="9.5" height="13" fill="#0c8f86"/><rect x="175.5" y="17.1" width="9.5" height="13" fill="#bfe3df"/><rect x="188.0" y="17.1" width="9.5" height="13" fill="#0c8f86"/><rect x="0.5" y="33.7" width="9.5" height="13" fill="#bfe3df"/><rect x="13.0" y="33.7" width="9.5" height="13" fill="#0c8f86"/><rect x="25.5" y="33.7" width="9.5" height="13" fill="#bfe3df"/><rect x="38.0" y="33.7" width="9.5" height="13" fill="#0c8f86"/><rect x="50.5" y="33.7" width="9.5" height="13" fill="#bfe3df"/><rect x="63.0" y="33.7" width="9.5" height="13" fill="#0c8f86"/><rect x="75.5" y="33.7" width="9.5" height="13" fill="#bfe3df"/><rect x="88.0" y="33.7" width="9.5" height="13" fill="#0c8f86"/><rect x="100.5" y="33.7" width="9.5" height="13" fill="#bfe3df"/><rect x="113.0" y="33.7" width="9.5" height="13" fill="#0c8f86"/><rect x="125.5" y="33.7" width="9.5" height="13" fill="#bfe3df"/><rect x="138.0" y="33.7" width="9.5" height="13" fill="#0c8f86"/><rect x="150.5" y="33.7" width="9.5" height="13" fill="#bfe3df"/><rect x="163.0" y="33.7" width="9.5" height="13" fill="#0c8f86"/><rect x="175.5" y="33.7" width="9.5" height="13" fill="#bfe3df"/><rect x="188.0" y="33.7" width="9.5" height="13" fill="#0c8f86"/><rect x="0.5" y="50.3" width="9.5" height="13" fill="#bfe3df"/><rect x="13.0" y="50.3" width="9.5" height="13" fill="#0c8f86"/><rect x="25.5" y="50.3" width="9.5" height="13" fill="#bfe3df"/><rect x="38.0" y="50.3" width="9.5" height="13" fill="#0c8f86"/><rect x="50.5" y="50.3" width="9.5" height="13" fill="#bfe3df"/><rect x="63.0" y="50.3" width="9.5" height="13" fill="#0c8f86"/><rect x="75.5" y="50.3" width="9.5" height="13" fill="#bfe3df"/><rect x="88.0" y="50.3" width="9.5" height="13" fill="#0c8f86"/><rect x="100.5" y="50.3" width="9.5" height="13" fill="#bfe3df"/><rect x="113.0" y="50.3" width="9.5" height="13" fill="#0c8f86"/><rect x="125.5" y="50.3" width="9.5" height="13" fill="#bfe3df"/><rect x="138.0" y="50.3" width="9.5" height="13" fill="#0c8f86"/><rect x="150.5" y="50.3" width="9.5" height="13" fill="#bfe3df"/><rect x="163.0" y="50.3" width="9.5" height="13" fill="#0c8f86"/><rect x="175.5" y="50.3" width="9.5" height="13" fill="#bfe3df"/><rect x="188.0" y="50.3" width="9.5" height="13" fill="#0c8f86"/><rect x="0.5" y="66.9" width="9.5" height="13" fill="#bfe3df"/><rect x="13.0" y="66.9" width="9.5" height="13" fill="#0c8f86"/><rect x="25.5" y="66.9" width="9.5" height="13" fill="#bfe3df"/><rect x="38.0" y="66.9" width="9.5" height="13" fill="#0c8f86"/><rect x="50.5" y="66.9" width="9.5" height="13" fill="#bfe3df"/><rect x="63.0" y="66.9" width="9.5" height="13" fill="#0c8f86"/><rect x="75.5" y="66.9" width="9.5" height="13" fill="#bfe3df"/><rect x="88.0" y="66.9" width="9.5" height="13" fill="#0c8f86"/><rect x="100.5" y="66.9" width="9.5" height="13" fill="#bfe3df"/><rect x="113.0" y="66.9" width="9.5" height="13" fill="#0c8f86"/><rect x="125.5" y="66.9" width="9.5" height="13" fill="#bfe3df"/><rect x="138.0" y="66.9" width="9.5" height="13" fill="#0c8f86"/><rect x="150.5" y="66.9" width="9.5" height="13" fill="#bfe3df"/><rect x="163.0" y="66.9" width="9.5" height="13" fill="#0c8f86"/><rect x="175.5" y="66.9" width="9.5" height="13" fill="#bfe3df"/><rect x="188.0" y="66.9" width="9.5" height="13" fill="#0c8f86"/><rect x="0.5" y="83.5" width="9.5" height="13" fill="#bfe3df"/><rect x="13.0" y="83.5" width="9.5" height="13" fill="#0c8f86"/><rect x="25.5" y="83.5" width="9.5" height="13" fill="#bfe3df"/><rect x="38.0" y="83.5" width="9.5" height="13" fill="#0c8f86"/><rect x="50.5" y="83.5" width="9.5" height="13" fill="#bfe3df"/><rect x="63.0" y="83.5" width="9.5" height="13" fill="#0c8f86"/><rect x="75.5" y="83.5" width="9.5" height="13" fill="#bfe3df"/><rect x="88.0" y="83.5" width="9.5" height="13" fill="#0c8f86"/><rect x="100.5" y="83.5" width="9.5" height="13" fill="#bfe3df"/><rect x="113.0" y="83.5" width="9.5" height="13" fill="#0c8f86"/><rect x="125.5" y="83.5" width="9.5" height="13" fill="#bfe3df"/><rect x="138.0" y="83.5" width="9.5" height="13" fill="#0c8f86"/><rect x="150.5" y="83.5" width="9.5" height="13" fill="#bfe3df"/><rect x="163.0" y="83.5" width="9.5" height="13" fill="#0c8f86"/><rect x="175.5" y="83.5" width="9.5" height="13" fill="#bfe3df"/><rect x="188.0" y="83.5" width="9.5" height="13" fill="#0c8f86"/><rect x="0.5" y="100.1" width="9.5" height="13" fill="#bfe3df"/><rect x="13.0" y="100.1" width="9.5" height="13" fill="#0c8f86"/><rect x="25.5" y="100.1" width="9.5" height="13" fill="#bfe3df"/><rect x="38.0" y="100.1" width="9.5" height="13" fill="#0c8f86"/><rect x="50.5" y="100.1" width="9.5" height="13" fill="#bfe3df"/><rect x="63.0" y="100.1" width="9.5" height="13" fill="#0c8f86"/><rect x="75.5" y="100.1" width="9.5" height="13" fill="#bfe3df"/><rect x="88.0" y="100.1" width="9.5" height="13" fill="#0c8f86"/><rect x="100.5" y="100.1" width="9.5" height="13" fill="#bfe3df"/><rect x="113.0" y="100.1" width="9.5" height="13" fill="#0c8f86"/><rect x="125.5" y="100.1" width="9.5" height="13" fill="#bfe3df"/><rect x="138.0" y="100.1" width="9.5" height="13" fill="#0c8f86"/><rect x="150.5" y="100.1" width="9.5" height="13" fill="#bfe3df"/><rect x="163.0" y="100.1" width="9.5" height="13" fill="#0c8f86"/><rect x="175.5" y="100.1" width="9.5" height="13" fill="#bfe3df"/><rect x="188.0" y="100.1" width="9.5" height="13" fill="#0c8f86"/><rect x="0.5" y="116.7" width="9.5" height="13" fill="#bfe3df"/><rect x="13.0" y="116.7" width="9.5" height="13" fill="#0c8f86"/><rect x="25.5" y="116.7" width="9.5" height="13" fill="#bfe3df"/><rect x="38.0" y="116.7" width="9.5" height="13" fill="#0c8f86"/><rect x="50.5" y="116.7" width="9.5" height="13" fill="#bfe3df"/><rect x="63.0" y="116.7" width="9.5" height="13" fill="#0c8f86"/><rect x="75.5" y="116.7" width="9.5" height="13" fill="#bfe3df"/><rect x="88.0" y="116.7" width="9.5" height="13" fill="#0c8f86"/><rect x="100.5" y="116.7" width="9.5" height="13" fill="#bfe3df"/><rect x="113.0" y="116.7" width="9.5" height="13" fill="#0c8f86"/><rect x="125.5" y="116.7" width="9.5" height="13" fill="#bfe3df"/><rect x="138.0" y="116.7" width="9.5" height="13" fill="#0c8f86"/><rect x="150.5" y="116.7" width="9.5" height="13" fill="#bfe3df"/><rect x="163.0" y="116.7" width="9.5" height="13" fill="#0c8f86"/><rect x="175.5" y="116.7" width="9.5" height="13" fill="#bfe3df"/><rect x="188.0" y="116.7" width="9.5" height="13" fill="#0c8f86"/><rect x="0.5" y="133.3" width="9.5" height="13" fill="#bfe3df"/><rect x="13.0" y="133.3" width="9.5" height="13" fill="#0c8f86"/><rect x="25.5" y="133.3" width="9.5" height="13" fill="#bfe3df"/><rect x="38.0" y="133.3" width="9.5" height="13" fill="#0c8f86"/><rect x="50.5" y="133.3" width="9.5" height="13" fill="#bfe3df"/><rect x="63.0" y="133.3" width="9.5" height="13" fill="#0c8f86"/><rect x="75.5" y="133.3" width="9.5" height="13" fill="#bfe3df"/><rect x="88.0" y="133.3" width="9.5" height="13" fill="#0c8f86"/><rect x="100.5" y="133.3" width="9.5" height="13" fill="#bfe3df"/><rect x="113.0" y="133.3" width="9.5" height="13" fill="#0c8f86"/><rect x="125.5" y="133.3" width="9.5" height="13" fill="#bfe3df"/><rect x="138.0" y="133.3" width="9.5" height="13" fill="#0c8f86"/><rect x="150.5" y="133.3" width="9.5" height="13" fill="#bfe3df"/><rect x="163.0" y="133.3" width="9.5" height="13" fill="#0c8f86"/><rect x="175.5" y="133.3" width="9.5" height="13" fill="#bfe3df"/><rect x="188.0" y="133.3" width="9.5" height="13" fill="#0c8f86"/><rect x="0.5" y="149.9" width="9.5" height="13" fill="#bfe3df"/><rect x="13.0" y="149.9" width="9.5" height="13" fill="#0c8f86"/><rect x="25.5" y="149.9" width="9.5" height="13" fill="#bfe3df"/><rect x="38.0" y="149.9" width="9.5" height="13" fill="#0c8f86"/><rect x="50.5" y="149.9" width="9.5" height="13" fill="#bfe3df"/><rect x="63.0" y="149.9" width="9.5" height="13" fill="#0c8f86"/><rect x="75.5" y="149.9" width="9.5" height="13" fill="#bfe3df"/><rect x="88.0" y="149.9" width="9.5" height="13" fill="#0c8f86"/><rect x="100.5" y="149.9" width="9.5" height="13" fill="#bfe3df"/><rect x="113.0" y="149.9" width="9.5" height="13" fill="#0c8f86"/><rect x="125.5" y="149.9" width="9.5" height="13" fill="#bfe3df"/><rect x="138.0" y="149.9" width="9.5" height="13" fill="#0c8f86"/><rect x="150.5" y="149.9" width="9.5" height="13" fill="#bfe3df"/><rect x="163.0" y="149.9" width="9.5" height="13" fill="#0c8f86"/><rect x="175.5" y="149.9" width="9.5" height="13" fill="#bfe3df"/><rect x="188.0" y="149.9" width="9.5" height="13" fill="#0c8f86"/><rect x="0.5" y="166.5" width="9.5" height="13" fill="#bfe3df"/><rect x="13.0" y="166.5" width="9.5" height="13" fill="#0c8f86"/><rect x="25.5" y="166.5" width="9.5" height="13" fill="#bfe3df"/><rect x="38.0" y="166.5" width="9.5" height="13" fill="#0c8f86"/><rect x="50.5" y="166.5" width="9.5" height="13" fill="#bfe3df"/><rect x="63.0" y="166.5" width="9.5" height="13" fill="#0c8f86"/><rect x="75.5" y="166.5" width="9.5" height="13" fill="#bfe3df"/><rect x="88.0" y="166.5" width="9.5" height="13" fill="#0c8f86"/><rect x="100.5" y="166.5" width="9.5" height="13" fill="#bfe3df"/><rect x="113.0" y="166.5" width="9.5" height="13" fill="#0c8f86"/><rect x="125.5" y="166.5" width="9.5" height="13" fill="#bfe3df"/><rect x="138.0" y="166.5" width="9.5" height="13" fill="#0c8f86"/><rect x="150.5" y="166.5" width="9.5" height="13" fill="#bfe3df"/><rect x="163.0" y="166.5" width="9.5" height="13" fill="#0c8f86"/><rect x="175.5" y="166.5" width="9.5" height="13" fill="#bfe3df"/><rect x="188.0" y="166.5" width="9.5" height="13" fill="#0c8f86"/><rect x="0.5" y="183.1" width="9.5" height="13" fill="#bfe3df"/><rect x="13.0" y="183.1" width="9.5" height="13" fill="#0c8f86"/></svg><h3>Print-ready workbook</h3><p>One rectangle per page, 178 in all, laid out with exercises, writing lines and a contents page.</p></article>
+    <article><svg viewBox="0 0 200 200" role="img" aria-label="195 pipe segments in two colours"><rect x="0.0" y="0.0" width="12.3" height="8" fill="#4a45d8"/><rect x="13.3" y="0.0" width="12.3" height="8" fill="#4a45d8"/><rect x="26.6" y="0.0" width="12.3" height="8" fill="#4a45d8"/><rect x="39.9" y="0.0" width="12.3" height="8" fill="#4a45d8"/><rect x="53.2" y="0.0" width="12.3" height="8" fill="#4a45d8"/><rect x="66.5" y="0.0" width="12.3" height="8" fill="#4a45d8"/><rect x="79.8" y="0.0" width="12.3" height="8" fill="#4a45d8"/><rect x="93.1" y="0.0" width="12.3" height="8" fill="#4a45d8"/><rect x="106.4" y="0.0" width="12.3" height="8" fill="#4a45d8"/><rect x="119.7" y="0.0" width="12.3" height="8" fill="#4a45d8"/><rect x="133.0" y="0.0" width="12.3" height="8" fill="#4a45d8"/><rect x="146.3" y="0.0" width="12.3" height="8" fill="#4a45d8"/><rect x="159.6" y="0.0" width="12.3" height="8" fill="#4a45d8"/><rect x="172.9" y="0.0" width="12.3" height="8" fill="#4a45d8"/><rect x="186.2" y="0.0" width="12.3" height="8" fill="#4a45d8"/><rect x="186.2" y="15.4" width="12.3" height="8" fill="#4a45d8"/><rect x="172.9" y="15.4" width="12.3" height="8" fill="#4a45d8"/><rect x="159.6" y="15.4" width="12.3" height="8" fill="#4a45d8"/><rect x="146.3" y="15.4" width="12.3" height="8" fill="#4a45d8"/><rect x="133.0" y="15.4" width="12.3" height="8" fill="#4a45d8"/><rect x="119.7" y="15.4" width="12.3" height="8" fill="#4a45d8"/><rect x="106.4" y="15.4" width="12.3" height="8" fill="#4a45d8"/><rect x="93.1" y="15.4" width="12.3" height="8" fill="#4a45d8"/><rect x="79.8" y="15.4" width="12.3" height="8" fill="#4a45d8"/><rect x="66.5" y="15.4" width="12.3" height="8" fill="#4a45d8"/><rect x="53.2" y="15.4" width="12.3" height="8" fill="#4a45d8"/><rect x="39.9" y="15.4" width="12.3" height="8" fill="#4a45d8"/><rect x="26.6" y="15.4" width="12.3" height="8" fill="#4a45d8"/><rect x="13.3" y="15.4" width="12.3" height="8" fill="#4a45d8"/><rect x="0.0" y="15.4" width="12.3" height="8" fill="#4a45d8"/><rect x="0.0" y="30.8" width="12.3" height="8" fill="#4a45d8"/><rect x="13.3" y="30.8" width="12.3" height="8" fill="#4a45d8"/><rect x="26.6" y="30.8" width="12.3" height="8" fill="#4a45d8"/><rect x="39.9" y="30.8" width="12.3" height="8" fill="#4a45d8"/><rect x="53.2" y="30.8" width="12.3" height="8" fill="#4a45d8"/><rect x="66.5" y="30.8" width="12.3" height="8" fill="#4a45d8"/><rect x="79.8" y="30.8" width="12.3" height="8" fill="#4a45d8"/><rect x="93.1" y="30.8" width="12.3" height="8" fill="#4a45d8"/><rect x="106.4" y="30.8" width="12.3" height="8" fill="#4a45d8"/><rect x="119.7" y="30.8" width="12.3" height="8" fill="#4a45d8"/><rect x="133.0" y="30.8" width="12.3" height="8" fill="#4a45d8"/><rect x="146.3" y="30.8" width="12.3" height="8" fill="#4a45d8"/><rect x="159.6" y="30.8" width="12.3" height="8" fill="#4a45d8"/><rect x="172.9" y="30.8" width="12.3" height="8" fill="#4a45d8"/><rect x="186.2" y="30.8" width="12.3" height="8" fill="#4a45d8"/><rect x="186.2" y="46.2" width="12.3" height="8" fill="#4a45d8"/><rect x="172.9" y="46.2" width="12.3" height="8" fill="#4a45d8"/><rect x="159.6" y="46.2" width="12.3" height="8" fill="#4a45d8"/><rect x="146.3" y="46.2" width="12.3" height="8" fill="#4a45d8"/><rect x="133.0" y="46.2" width="12.3" height="8" fill="#4a45d8"/><rect x="119.7" y="46.2" width="12.3" height="8" fill="#4a45d8"/><rect x="106.4" y="46.2" width="12.3" height="8" fill="#4a45d8"/><rect x="93.1" y="46.2" width="12.3" height="8" fill="#4a45d8"/><rect x="79.8" y="46.2" width="12.3" height="8" fill="#4a45d8"/><rect x="66.5" y="46.2" width="12.3" height="8" fill="#4a45d8"/><rect x="53.2" y="46.2" width="12.3" height="8" fill="#4a45d8"/><rect x="39.9" y="46.2" width="12.3" height="8" fill="#4a45d8"/><rect x="26.6" y="46.2" width="12.3" height="8" fill="#4a45d8"/><rect x="13.3" y="46.2" width="12.3" height="8" fill="#4a45d8"/><rect x="0.0" y="46.2" width="12.3" height="8" fill="#4a45d8"/><rect x="0.0" y="61.6" width="12.3" height="8" fill="#4a45d8"/><rect x="13.3" y="61.6" width="12.3" height="8" fill="#4a45d8"/><rect x="26.6" y="61.6" width="12.3" height="8" fill="#4a45d8"/><rect x="39.9" y="61.6" width="12.3" height="8" fill="#4a45d8"/><rect x="53.2" y="61.6" width="12.3" height="8" fill="#4a45d8"/><rect x="66.5" y="61.6" width="12.3" height="8" fill="#4a45d8"/><rect x="79.8" y="61.6" width="12.3" height="8" fill="#4a45d8"/><rect x="93.1" y="61.6" width="12.3" height="8" fill="#4a45d8"/><rect x="106.4" y="61.6" width="12.3" height="8" fill="#4a45d8"/><rect x="119.7" y="61.6" width="12.3" height="8" fill="#4a45d8"/><rect x="133.0" y="61.6" width="12.3" height="8" fill="#4a45d8"/><rect x="146.3" y="61.6" width="12.3" height="8" fill="#4a45d8"/><rect x="159.6" y="61.6" width="12.3" height="8" fill="#4a45d8"/><rect x="172.9" y="61.6" width="12.3" height="8" fill="#4a45d8"/><rect x="186.2" y="61.6" width="12.3" height="8" fill="#4a45d8"/><rect x="186.2" y="77.0" width="12.3" height="8" fill="#4a45d8"/><rect x="172.9" y="77.0" width="12.3" height="8" fill="#4a45d8"/><rect x="159.6" y="77.0" width="12.3" height="8" fill="#4a45d8"/><rect x="146.3" y="77.0" width="12.3" height="8" fill="#4a45d8"/><rect x="133.0" y="77.0" width="12.3" height="8" fill="#4a45d8"/><rect x="119.7" y="77.0" width="12.3" height="8" fill="#4a45d8"/><rect x="106.4" y="77.0" width="12.3" height="8" fill="#4a45d8"/><rect x="93.1" y="77.0" width="12.3" height="8" fill="#4a45d8"/><rect x="79.8" y="77.0" width="12.3" height="8" fill="#4a45d8"/><rect x="66.5" y="77.0" width="12.3" height="8" fill="#4a45d8"/><rect x="53.2" y="77.0" width="12.3" height="8" fill="#4a45d8"/><rect x="39.9" y="77.0" width="12.3" height="8" fill="#4a45d8"/><rect x="26.6" y="77.0" width="12.3" height="8" fill="#4a45d8"/><rect x="13.3" y="77.0" width="12.3" height="8" fill="#4a45d8"/><rect x="0.0" y="77.0" width="12.3" height="8" fill="#4a45d8"/><rect x="0.0" y="92.4" width="12.3" height="8" fill="#4a45d8"/><rect x="13.3" y="92.4" width="12.3" height="8" fill="#4a45d8"/><rect x="26.6" y="92.4" width="12.3" height="8" fill="#4a45d8"/><rect x="39.9" y="92.4" width="12.3" height="8" fill="#4a45d8"/><rect x="53.2" y="92.4" width="12.3" height="8" fill="#4a45d8"/><rect x="66.5" y="92.4" width="12.3" height="8" fill="#f0a22e"/><rect x="79.8" y="92.4" width="12.3" height="8" fill="#f0a22e"/><rect x="93.1" y="92.4" width="12.3" height="8" fill="#f0a22e"/><rect x="106.4" y="92.4" width="12.3" height="8" fill="#f0a22e"/><rect x="119.7" y="92.4" width="12.3" height="8" fill="#f0a22e"/><rect x="133.0" y="92.4" width="12.3" height="8" fill="#f0a22e"/><rect x="146.3" y="92.4" width="12.3" height="8" fill="#f0a22e"/><rect x="159.6" y="92.4" width="12.3" height="8" fill="#f0a22e"/><rect x="172.9" y="92.4" width="12.3" height="8" fill="#f0a22e"/><rect x="186.2" y="92.4" width="12.3" height="8" fill="#f0a22e"/><rect x="186.2" y="107.8" width="12.3" height="8" fill="#f0a22e"/><rect x="172.9" y="107.8" width="12.3" height="8" fill="#f0a22e"/><rect x="159.6" y="107.8" width="12.3" height="8" fill="#f0a22e"/><rect x="146.3" y="107.8" width="12.3" height="8" fill="#f0a22e"/><rect x="133.0" y="107.8" width="12.3" height="8" fill="#f0a22e"/><rect x="119.7" y="107.8" width="12.3" height="8" fill="#f0a22e"/><rect x="106.4" y="107.8" width="12.3" height="8" fill="#f0a22e"/><rect x="93.1" y="107.8" width="12.3" height="8" fill="#f0a22e"/><rect x="79.8" y="107.8" width="12.3" height="8" fill="#f0a22e"/><rect x="66.5" y="107.8" width="12.3" height="8" fill="#f0a22e"/><rect x="53.2" y="107.8" width="12.3" height="8" fill="#f0a22e"/><rect x="39.9" y="107.8" width="12.3" height="8" fill="#f0a22e"/><rect x="26.6" y="107.8" width="12.3" height="8" fill="#f0a22e"/><rect x="13.3" y="107.8" width="12.3" height="8" fill="#f0a22e"/><rect x="0.0" y="107.8" width="12.3" height="8" fill="#f0a22e"/><rect x="0.0" y="123.2" width="12.3" height="8" fill="#f0a22e"/><rect x="13.3" y="123.2" width="12.3" height="8" fill="#f0a22e"/><rect x="26.6" y="123.2" width="12.3" height="8" fill="#f0a22e"/><rect x="39.9" y="123.2" width="12.3" height="8" fill="#f0a22e"/><rect x="53.2" y="123.2" width="12.3" height="8" fill="#f0a22e"/><rect x="66.5" y="123.2" width="12.3" height="8" fill="#f0a22e"/><rect x="79.8" y="123.2" width="12.3" height="8" fill="#f0a22e"/><rect x="93.1" y="123.2" width="12.3" height="8" fill="#f0a22e"/><rect x="106.4" y="123.2" width="12.3" height="8" fill="#f0a22e"/><rect x="119.7" y="123.2" width="12.3" height="8" fill="#f0a22e"/><rect x="133.0" y="123.2" width="12.3" height="8" fill="#f0a22e"/><rect x="146.3" y="123.2" width="12.3" height="8" fill="#f0a22e"/><rect x="159.6" y="123.2" width="12.3" height="8" fill="#f0a22e"/><rect x="172.9" y="123.2" width="12.3" height="8" fill="#f0a22e"/><rect x="186.2" y="123.2" width="12.3" height="8" fill="#f0a22e"/><rect x="186.2" y="138.6" width="12.3" height="8" fill="#f0a22e"/><rect x="172.9" y="138.6" width="12.3" height="8" fill="#f0a22e"/><rect x="159.6" y="138.6" width="12.3" height="8" fill="#f0a22e"/><rect x="146.3" y="138.6" width="12.3" height="8" fill="#f0a22e"/><rect x="133.0" y="138.6" width="12.3" height="8" fill="#f0a22e"/><rect x="119.7" y="138.6" width="12.3" height="8" fill="#f0a22e"/><rect x="106.4" y="138.6" width="12.3" height="8" fill="#f0a22e"/><rect x="93.1" y="138.6" width="12.3" height="8" fill="#f0a22e"/><rect x="79.8" y="138.6" width="12.3" height="8" fill="#f0a22e"/><rect x="66.5" y="138.6" width="12.3" height="8" fill="#f0a22e"/><rect x="53.2" y="138.6" width="12.3" height="8" fill="#f0a22e"/><rect x="39.9" y="138.6" width="12.3" height="8" fill="#f0a22e"/><rect x="26.6" y="138.6" width="12.3" height="8" fill="#f0a22e"/><rect x="13.3" y="138.6" width="12.3" height="8" fill="#f0a22e"/><rect x="0.0" y="138.6" width="12.3" height="8" fill="#f0a22e"/><rect x="0.0" y="154.0" width="12.3" height="8" fill="#f0a22e"/><rect x="13.3" y="154.0" width="12.3" height="8" fill="#f0a22e"/><rect x="26.6" y="154.0" width="12.3" height="8" fill="#f0a22e"/><rect x="39.9" y="154.0" width="12.3" height="8" fill="#f0a22e"/><rect x="53.2" y="154.0" width="12.3" height="8" fill="#f0a22e"/><rect x="66.5" y="154.0" width="12.3" height="8" fill="#f0a22e"/><rect x="79.8" y="154.0" width="12.3" height="8" fill="#f0a22e"/><rect x="93.1" y="154.0" width="12.3" height="8" fill="#f0a22e"/><rect x="106.4" y="154.0" width="12.3" height="8" fill="#f0a22e"/><rect x="119.7" y="154.0" width="12.3" height="8" fill="#f0a22e"/><rect x="133.0" y="154.0" width="12.3" height="8" fill="#f0a22e"/><rect x="146.3" y="154.0" width="12.3" height="8" fill="#f0a22e"/><rect x="159.6" y="154.0" width="12.3" height="8" fill="#f0a22e"/><rect x="172.9" y="154.0" width="12.3" height="8" fill="#f0a22e"/><rect x="186.2" y="154.0" width="12.3" height="8" fill="#f0a22e"/><rect x="186.2" y="169.4" width="12.3" height="8" fill="#f0a22e"/><rect x="172.9" y="169.4" width="12.3" height="8" fill="#f0a22e"/><rect x="159.6" y="169.4" width="12.3" height="8" fill="#f0a22e"/><rect x="146.3" y="169.4" width="12.3" height="8" fill="#f0a22e"/><rect x="133.0" y="169.4" width="12.3" height="8" fill="#f0a22e"/><rect x="119.7" y="169.4" width="12.3" height="8" fill="#f0a22e"/><rect x="106.4" y="169.4" width="12.3" height="8" fill="#f0a22e"/><rect x="93.1" y="169.4" width="12.3" height="8" fill="#f0a22e"/><rect x="79.8" y="169.4" width="12.3" height="8" fill="#f0a22e"/><rect x="66.5" y="169.4" width="12.3" height="8" fill="#f0a22e"/><rect x="53.2" y="169.4" width="12.3" height="8" fill="#f0a22e"/><rect x="39.9" y="169.4" width="12.3" height="8" fill="#f0a22e"/><rect x="26.6" y="169.4" width="12.3" height="8" fill="#f0a22e"/><rect x="13.3" y="169.4" width="12.3" height="8" fill="#f0a22e"/><rect x="0.0" y="169.4" width="12.3" height="8" fill="#f0a22e"/><rect x="0.0" y="184.8" width="12.3" height="8" fill="#f0a22e"/><rect x="13.3" y="184.8" width="12.3" height="8" fill="#f0a22e"/><rect x="26.6" y="184.8" width="12.3" height="8" fill="#f0a22e"/><rect x="39.9" y="184.8" width="12.3" height="8" fill="#f0a22e"/><rect x="53.2" y="184.8" width="12.3" height="8" fill="#f0a22e"/><rect x="66.5" y="184.8" width="12.3" height="8" fill="#f0a22e"/><rect x="79.8" y="184.8" width="12.3" height="8" fill="#f0a22e"/><rect x="93.1" y="184.8" width="12.3" height="8" fill="#f0a22e"/><rect x="106.4" y="184.8" width="12.3" height="8" fill="#f0a22e"/><rect x="119.7" y="184.8" width="12.3" height="8" fill="#f0a22e"/><rect x="133.0" y="184.8" width="12.3" height="8" fill="#f0a22e"/><rect x="146.3" y="184.8" width="12.3" height="8" fill="#f0a22e"/><rect x="159.6" y="184.8" width="12.3" height="8" fill="#f0a22e"/><rect x="172.9" y="184.8" width="12.3" height="8" fill="#f0a22e"/><rect x="186.2" y="184.8" width="12.3" height="8" fill="#f0a22e"/></svg><h3>Pipeline schedules</h3><p>One segment per 100 feet. Two contractors in two colours, brought together in one master schedule and cost dashboard.</p></article>
   </div>
 </section>
 
-<section class="process" id="process">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <span class="eyebrow">How we work</span>
-      <h2>From bottleneck to running system</h2>
-      <p>A clear, fixed sequence — so you always know what happens next and what it costs.</p>
-    </div>
-    <div class="steps">
-      <div class="step reveal"><h3>Discover</h3><p>A free consultation to map the process, the data, and where hours are being lost.</p></div>
-      <div class="step reveal"><h3>Design</h3><p>A proposed architecture with fixed scope, milestones, and pricing — before any build starts.</p></div>
-      <div class="step reveal"><h3>Build & test</h3><p>Production-grade implementation with error handling, retries, and documentation.</p></div>
-      <div class="step reveal"><h3>Handover & support</h3><p>Walkthrough, training, and ongoing support so your team owns the system.</p></div>
-    </div>
+<section id="projects" class="wrap">
+  <div class="intro"><h2>Project list</h2><p>35 delivered projects from Upwork and Freelancer.com. Pick a type to narrow the list.</p></div>
+  <div class="filters" role="group" aria-label="Filter projects"><button type="button" data-f="all" aria-pressed="true">All work <span>35</span></button><button type="button" data-f="f" aria-pressed="false">Financial models <span>6</span></button><button type="button" data-f="m" aria-pressed="false">Excel and VBA <span>11</span></button><button type="button" data-f="s" aria-pressed="false">Google Sheets <span>7</span></button><button type="button" data-f="a" aria-pressed="false">Automation <span>6</span></button><button type="button" data-f="d" aria-pressed="false">Documents and schedules <span>5</span></button></div>
+  <table class="ledger" id="ledger"><thead><tr><th scope="col">Project</th><th scope="col">What it does</th><th scope="col">Client</th></tr></thead><tbody>
+<tr data-c="m"><th scope="row">Pharmaceutical pricing engine</th><td>Prices 3,544 products automatically at 98.6% accuracy, replacing a manual process.</td><td class="who">Pharmaceuticals</td></tr>
+<tr data-c="f"><th scope="row">21-year auto-lease model</th><td>Linked income statement, balance sheet and cash flow, with vehicle values from a live API and a securitization gain calculation.</td><td class="who">Advisory firm</td></tr>
+<tr data-c="f"><th scope="row">Profit and loss transformation model</th><td>A 23-sheet strategic model covering five structural initiatives from 2026 to 2028.</td><td class="who">Investment company</td></tr>
+<tr data-c="f"><th scope="row">Equity strategy backtesting system</th><td>Tests valuation strategies on 2005 to 2025 data in Python, including companies that later failed. Comes with a screener and a portfolio tracker.</td><td class="who">Private investor, Switzerland</td></tr>
+<tr data-c="f"><th scope="row">Rolling forecast system</th><td>A forecast that rolls forward each period across 30 products.</td><td class="who">Upwork client</td></tr>
+<tr data-c="f"><th scope="row">Real estate cash flow model</th><td>Property cash flows modelled in Excel.</td><td class="who">Real estate client</td></tr>
+<tr data-c="f"><th scope="row">13-period profit and loss model</th><td>Reporting for a business that closes 13 periods a year instead of 12.</td><td class="who">Upwork client</td></tr>
+<tr data-c="m"><th scope="row">Sales control tower</th><td>One leadership view of 26 regions and 4 zones, held together by 1,624 formulas.</td><td class="who">Sales operations</td></tr>
+<tr data-c="m"><th scope="row">Payroll processor</th><td>VBA macros that turn raw timesheets into regular, banked and paid-out overtime for two related companies.</td><td class="who">Contractor, Canada</td></tr>
+<tr data-c="m"><th scope="row">Air charter quoting system</th><td>Produces charter quotes in Excel and VBA.</td><td class="who">Private aviation</td></tr>
+<tr data-c="m"><th scope="row">Statistical significance macro</th><td>Tests survey results for significance inside the workbook.</td><td class="who">Research firm</td></tr>
+<tr data-c="m"><th scope="row">Bid tabulation and cost tracking</th><td>Compares contractor bids side by side, then tracks cost against the award.</td><td class="who">Industrial contractor, US</td></tr>
+<tr data-c="m"><th scope="row">Pipeline replacement schedules</th><td>Two contractor schedules, one combined master, and a daily cost and production dashboard.</td><td class="who">Industrial contractor, US</td></tr>
+<tr data-c="m"><th scope="row">Commercial roofing estimator</th><td>Dropdown roof systems that work out materials and price for each job.</td><td class="who">Building contractor, Canada</td></tr>
+<tr data-c="m"><th scope="row">Facility inventory system</th><td>Inventory records that summarise themselves by facility.</td><td class="who">Manufacturer</td></tr>
+<tr data-c="m"><th scope="row">Product catalogue build</th><td>A structured catalogue of 32,255 products.</td><td class="who">Freelance client</td></tr>
+<tr data-c="m"><th scope="row">Barcode label production</th><td>586 print-ready label files, produced over several runs.</td><td class="who">Product company</td></tr>
+<tr data-c="s"><th scope="row">Branded content reporting system</th><td>Pulls paid and organic results from the main social platforms into one Google Sheet, then fills each client's tab.</td><td class="who">Sports media, US</td></tr>
+<tr data-c="s"><th scope="row">Media revenue accrual workbook</th><td>Revenue by client, product and partner, reconciled to the cent against 1,534 raw export rows.</td><td class="who">Sports media, US</td></tr>
+<tr data-c="s"><th scope="row">Government grant budget tracker</th><td>Budget, commitments and actual spend for an AUD 520,000 grant, through to the final acquittal.</td><td class="who">Agriculture, Australia</td></tr>
+<tr data-c="s"><th scope="row">Grant management system</th><td>One system for managing the organisation's grants.</td><td class="who">Nonprofit</td></tr>
+<tr data-c="s"><th scope="row">Finance and subscription tracker</th><td>Subscriptions, monthly profit and product margins in one Google Sheet.</td><td class="who">Wellness brand, New Zealand</td></tr>
+<tr data-c="s"><th scope="row">Client retention tracker</th><td>Follows client retention in one place.</td><td class="who">Upwork client</td></tr>
+<tr data-c="s"><th scope="row">Google Sheets redesign</th><td>An existing working sheet rebuilt so it is easier to read and update.</td><td class="who">Upwork client</td></tr>
+<tr data-c="a"><th scope="row">SharePoint and Teams automation</th><td>SharePoint, Teams and Power Automate set up to run project administration.</td><td class="who">Project management firm</td></tr>
+<tr data-c="a"><th scope="row">Email classifier</th><td>Reads incoming email and sorts it with Power Automate.</td><td class="who">Freelancer.com client</td></tr>
+<tr data-c="a"><th scope="row">Dynamics 365 quote templates</th><td>Sales quote templates set up inside Dynamics 365.</td><td class="who">Freelancer.com client</td></tr>
+<tr data-c="a"><th scope="row">SAP master data workflow fix</th><td>A workflow problem in SAP MDG traced and resolved.</td><td class="who">Freelancer.com client</td></tr>
+<tr data-c="a"><th scope="row">CODESYS PLC demo</th><td>A working controller program for demonstration.</td><td class="who">Freelance client</td></tr>
+<tr data-c="a"><th scope="row">Linux server networking fix</th><td>Restored networking on a CentOS virtual machine.</td><td class="who">Freelancer.com client</td></tr>
+<tr data-c="d"><th scope="row">178-page workbook interior</th><td>A self-help workbook laid out for print, with exercises, writing lines and a contents page.</td><td class="who">Author, US</td></tr>
+<tr data-c="d"><th scope="row">University course materials</th><td>Lesson plans and slide decks with speaker notes on international law and security.</td><td class="who">Lecturer, US</td></tr>
+<tr data-c="d"><th scope="row">Housing workforce deck</th><td>Presents a housing workforce initiative to its stakeholders.</td><td class="who">Nonprofit</td></tr>
+<tr data-c="d"><th scope="row">Interactive report PDF</th><td>Linked contents, page navigation and bookmarks added to a designed report.</td><td class="who">Design studio, US</td></tr>
+<tr data-c="d"><th scope="row">Construction schedule</th><td>A project plan with a Gantt chart.</td><td class="who">Freelancer.com client</td></tr>
+</tbody></table>
+  <button type="button" class="btn dark more" id="more">Show all 35 projects</button>
+</section>
+
+<section id="services" class="band"><div class="wrap">
+  <div class="intro"><h2>What you can hire me for</h2></div>
+  <dl class="svc">
+    <div><dt>Financial models</dt><dd>Three-statement models, forecasts, pricing and cash flow, built so someone else can check them.</dd><dd class="with">Excel, Google Sheets, Python</dd></div>
+    <div><dt>Excel and Google Sheets systems</dt><dd>Trackers, estimators, quoting tools and macros that replace copying and pasting.</dd><dd class="with">VBA, Apps Script</dd></div>
+    <div><dt>Workflow automation</dt><dd>Your inbox, CRM, forms and sheets connected, with retries and error alerts.</dd><dd class="with">n8n, Make, Zapier, Power Automate</dd></div>
+    <div><dt>AI in the workflow</dt><dd>Steps that read, sort and draft, with a person approving anything that matters.</dd><dd class="with">Claude, OpenAI</dd></div>
+    <div><dt>Dashboards and reporting</dt><dd>Reports that refresh themselves from the systems you already use.</dd><dd class="with">Supermetrics, Power BI, HubSpot</dd></div>
+    <div><dt>Model review</dt><dd>An independent check of a workbook before you rely on it, with every issue located by cell.</dd><dd class="with">Excel</dd></div>
+  </dl>
+  <h2 class="how">How a project runs</h2>
+  <ol class="steps"><li><h3>Discover</h3><p>A free consultation about the process, the data and where the hours go.</p></li><li><h3>Agree</h3><p>Scope, milestones and a fixed price in writing before the build starts.</p></li><li><h3>Build and test</h3><p>You see working versions along the way, checked against your real data.</p></li><li><h3>Hand over</h3><p>A walkthrough and notes, so your team can run it without me.</p></li></ol>
+</div></section>
+
+<section id="tools" class="wrap">
+  <div class="intro"><h2>Free tools</h2><p>Both run in your browser. No sign-up.</p></div>
+  <div class="two tools">
+    <a href="/xray/"><svg viewBox="0 0 320 120" aria-hidden="true"><path d="M50 30 150 60 50 90M150 60 260 28M150 60 260 92" stroke="#4a45d8" stroke-width="2.5" fill="none"/><g fill="#fff" stroke="#4a45d8" stroke-width="2.5"><rect x="20" y="18" width="60" height="24"/><rect x="20" y="78" width="60" height="24"/><rect x="120" y="48" width="60" height="24"/><rect x="230" y="16" width="60" height="24"/></g><rect x="230" y="80" width="60" height="24" fill="#f0a22e"/></svg><h3>Excel Formula X-Ray</h3><p>Drop in a workbook to map its formulas and find circular references, broken links and hardcoded numbers.</p></a>
+    <a href="/roi/"><svg viewBox="0 0 320 120" aria-hidden="true"><path d="M20 104H300" stroke="#4a45d8" stroke-width="2.5"/><g fill="#c9c7f5"><rect x="30" y="84" width="34" height="20"/><rect x="76" y="72" width="34" height="32"/><rect x="122" y="60" width="34" height="44"/></g><g fill="#0c8f86"><rect x="168" y="46" width="34" height="58"/><rect x="214" y="32" width="34" height="72"/><rect x="260" y="16" width="34" height="88"/></g><path d="M20 56H300" stroke="#f0a22e" stroke-width="2.5" stroke-dasharray="6 5"/></svg><h3>Automation ROI Calculator</h3><p>Enter the manual work to get yearly savings, payback period and a one-page proposal PDF.</p></a>
   </div>
 </section>
 
-<section id="results">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <span class="eyebrow">Client results</span>
-      <h2>Recent work, measured</h2>
-      <p>A sample of delivered engagements across finance, operations, and marketing.</p>
-    </div>
-    <div class="results-grid">
-      <div class="result reveal">
-        <span class="tag">Financial modeling · Advisory firm</span>
-        <div class="metric">21-year model</div>
-        <h3>Auto-lease three-statement model</h3>
-        <p>Full three-statement financial model with live API data integration and securitization gain methodology, refined across 16+ iterations with the client.</p>
-      </div>
-      <div class="result reveal">
-        <span class="tag">Pricing engine · Pharmaceutical</span>
-        <div class="metric">3,544 SKUs · 98.6%</div>
-        <h3>Pharmaceutical pricing engine</h3>
-        <p>Automated pricing engine covering the full product catalogue with 98.6% calculation accuracy, replacing an error-prone manual process.</p>
-      </div>
-      <div class="result reveal">
-        <span class="tag">Dashboards · Sales operations</span>
-        <div class="metric">26 regions · 1,600+ formulas</div>
-        <h3>Sales Control Tower</h3>
-        <p>Executive sales dashboard spanning 26 regions and 4 zones with fully interlinked reporting for leadership review.</p>
-      </div>
-      <div class="result reveal">
-        <span class="tag">Grant management · Government-funded</span>
-        <div class="metric">AUD 520,000</div>
-        <h3>Grant budget tracking system</h3>
-        <p>Budget tracker for an Australian government grant program, giving the project team live visibility across milestones and delegations.</p>
-      </div>
-    </div>
-  </div>
+<section id="about" class="wrap about">
+  <div><h2>You work with Adnan, start to finish</h2>
+  <p>I'm Adnan Gohar, a chemical engineer who has spent more than 10 years building models, spreadsheets and automations for international clients. Fluxelerate is my consulting practice.</p>
+  <p>You deal with me directly from the first message to the handover, so nothing gets lost between a sales call and the build.</p>
+  <p><a href="https://www.linkedin.com/in/adnangohar/" target="_blank" rel="noopener">Adnan on LinkedIn</a></p></div>
+  <div><h3>Certifications and publications</h3><dl class="certs"><div><dt>n8n Academy</dt><dd>Essentials: Your First Workflows, Integrations: APIs and Connected Workflows, In Practice: AI, Testing and Best Practices</dd><dd class='yr'>2026</dd></div><div><dt>Make Academy</dt><dd>Foundation, Advanced, AI Agent Builder, AI Automation Explorer</dd><dd class='yr'>2025 to 2026</dd></div><div><dt>HubSpot Academy</dt><dd>Sales Hub, Marketing Hub, Content Marketing, Email Marketing</dd><dd class='yr'>2025 to 2026</dd></div><div><dt>freeCodeCamp</dt><dd>Data Analysis with Python</dd><dd class='yr'>2026</dd></div><div><dt>Elsevier</dt><dd>Author of a book chapter on AI and machine learning in chemical engineering</dd><dd class='yr'>Published</dd></div></dl></div>
 </section>
 
-<section id="certifications">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <span class="eyebrow">Credentials</span>
-      <h2>Certified across the modern automation stack</h2>
-      <p>Platform certifications earned directly from the vendors we build with.</p>
-    </div>
-    <div class="cert-wall">
-      <div class="cert reveal"><span class="org">n8n Academy</span><b>Essentials: Your First Workflows</b><span class="yr">2026</span></div>
-      <div class="cert reveal"><span class="org">n8n Academy</span><b>Integrations: APIs & Connected Workflows</b><span class="yr">2026</span></div>
-      <div class="cert reveal"><span class="org">n8n Academy</span><b>In Practice: AI, Testing & Best Practices</b><span class="yr">2026</span></div>
-      <div class="cert reveal"><span class="org">Make Academy</span><b>Make Advanced</b><span class="yr">2026</span></div>
-      <div class="cert reveal"><span class="org">Make Academy</span><b>AI Agent Builder</b><span class="yr">2026</span></div>
-      <div class="cert reveal"><span class="org">Make Academy</span><b>AI Automation Explorer</b><span class="yr">2026</span></div>
-      <div class="cert reveal"><span class="org">Make Academy</span><b>Make Foundation</b><span class="yr">2025</span></div>
-      <div class="cert reveal"><span class="org">HubSpot Academy</span><b>Sales Hub Software Certified</b><span class="yr">2026</span></div>
-      <div class="cert reveal"><span class="org">HubSpot Academy</span><b>Marketing Hub Software Certified</b><span class="yr">2025</span></div>
-      <div class="cert reveal"><span class="org">freeCodeCamp</span><b>Data Analysis with Python</b><span class="yr">2026</span></div>
-      <div class="cert reveal"><span class="org">Elsevier</span><b>Published book chapter — AI/ML in Chemical Engineering</b><span class="yr">Author</span></div>
-      <div class="cert reveal"><span class="org">Upwork</span><b>Top Rated Plus</b><span class="yr">Active</span></div>
-    </div>
-  </div>
-</section>
-
-<section id="about">
-  <div class="wrap about-grid">
-    <div class="about-card reveal">
-      <div class="role">Founder & Principal Consultant</div>
-      <h3>Adnan Gohar</h3>
-      <p>Chemical engineer turned automation consultant, with 10+ years delivering for international clients on Upwork and beyond. Published Elsevier author on AI and machine learning.</p>
-      <p>Adnan leads every Fluxelerate engagement personally — from the first process audit to the final handover.</p>
-      <div class="about-links">
-        <a href="https://www.linkedin.com/in/adnangohar/" target="_blank" rel="noopener">LinkedIn ↗</a>
-        <a href="mailto:Adnan0574@gmail.com">Email ↗</a>
-      </div>
-    </div>
-    <div class="about-text reveal">
-      <span class="eyebrow">Why Fluxelerate</span>
-      <h2>Senior expertise, without the agency overhead</h2>
-      <p>You work directly with the consultant who builds your system — no account managers, no hand-offs, no juniors learning on your budget.</p>
-      <p>That model has earned a 94% Job Success Score and 60+ five-star reviews across 75+ delivered projects: financial models trusted by advisory firms, pricing engines running thousands of SKUs, and AI workflows in production at marketing agencies and industrial contractors.</p>
-    </div>
-  </div>
-</section>
-
-<section id="contact">
-  <div class="wrap">
-    <div class="contact reveal">
-      <div>
-        <h2>Tell us what's eating your team's hours</h2>
-        <p>Book a free consultation. You'll get an honest assessment of what's worth automating, what isn't, and what it would take — usually within one business day.</p>
-      </div>
-      <form class="contact-form" action="https://formsubmit.co/contact@fluxelerate.com" method="POST">
-        <input type="hidden" name="_subject" value="New inquiry from fluxelerate.com">
-        <input type="hidden" name="_captcha" value="false">
-        <input type="hidden" name="_next" value="https://fluxelerate.com/#contact">
-        <label>Your name<input type="text" name="name" required placeholder="Jane Smith"></label>
-        <label>Work email<input type="email" name="email" required placeholder="jane@company.com"></label>
-        <label>What do you want to automate?<textarea name="message" rows="4" required placeholder="Briefly describe the process or problem"></textarea></label>
-        <button type="submit" class="btn form-btn">Send inquiry</button>
-        <p class="form-alt">Prefer LinkedIn? <a href="https://www.linkedin.com/in/adnangohar/" target="_blank" rel="noopener">Message Adnan directly ↗</a></p>
-      </form>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <div class="wrap foot-inner">
-    <span class="logo">
-      <svg class="logo-mark" viewBox="0 0 32 32" fill="none" style="width:22px;height:22px">
-        <circle cx="6" cy="16" r="4" fill="#4b48d6"/><circle cx="26" cy="7" r="3.4" fill="#0d9d92"/><circle cx="26" cy="25" r="3.4" fill="#e8971e"/>
-        <path d="M9.5 14.5 L22.8 8" stroke="#4b48d6" stroke-width="2" stroke-linecap="round"/><path d="M9.5 17.5 L22.8 24" stroke="#4b48d6" stroke-width="2" stroke-linecap="round"/>
-      </svg>
-      Fluxelerate
-    </span>
-    <span>© 2026 Fluxelerate · Automation & Financial Modeling Consultancy</span>
-  </div>
-</footer>
-
+<section id="contact" class="contact"><div class="wrap">
+  <div><h2>Tell me what is eating your team's hours</h2><p>Describe the process or the spreadsheet. You'll get an honest view of what is worth automating and what isn't, usually within one business day.</p></div>
+  <form action="https://formsubmit.co/contact@fluxelerate.com" method="POST">
+    <input type="hidden" name="_subject" value="New inquiry from fluxelerate.com"><input type="hidden" name="_captcha" value="false"><input type="hidden" name="_next" value="https://fluxelerate.com/#contact">
+    <label>Your name<input type="text" name="name" required autocomplete="name"></label>
+    <label>Work email<input type="email" name="email" required autocomplete="email"></label>
+    <label>What do you need built or fixed?<textarea name="message" rows="5" required></textarea></label>
+    <button class="btn amber" type="submit">Send inquiry</button>
+  </form>
+</div></section>
+<footer class="wrap"><a class="logo" href="/"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M9.5 14.5 22.8 8M9.5 17.5 22.8 24" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="6" cy="16" r="4.4" fill="currentColor"/><circle cx="26" cy="7" r="3.8" fill="#35c9bb"/><circle cx="26" cy="25" r="3.8" fill="#f0a22e"/></svg>Fluxelerate</a><nav aria-label="Footer"><a href="/xray/">Excel Formula X-Ray</a><a href="/roi/">ROI Calculator</a><a href="https://www.linkedin.com/in/adnangohar/" target="_blank" rel="noopener">LinkedIn</a></nav><span>© 2026 Fluxelerate</span></footer>
 <script>
-document.body.classList.add('js');
-// nav
-const nav=document.getElementById('nav');
-addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>10),{passive:true});
-const menuBtn=document.getElementById('menuBtn'),navLinks=document.getElementById('navLinks');
-menuBtn.addEventListener('click',()=>navLinks.classList.toggle('open'));
-navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>navLinks.classList.remove('open')));
-
-// reveal on scroll
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
-document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
-
-// stat counters
-const cio=new IntersectionObserver(es=>es.forEach(e=>{
-  if(!e.isIntersecting)return;
-  const el=e.target,end=+el.dataset.count,suf=el.dataset.suffix||'+';
-  const t0=performance.now(),dur=1400;
-  const tick=t=>{const p=Math.min((t-t0)/dur,1);el.textContent=Math.round(end*(1-Math.pow(1-p,3)))+(p===1?suf:'');
-    if(p<1)requestAnimationFrame(tick)};
-  requestAnimationFrame(tick);cio.unobserve(el);
-}),{threshold:.5});
-document.querySelectorAll('[data-count]').forEach(el=>cio.observe(el));
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+// menu
+const menu=$('#menu'),links=$('#links');
+const setMenu=o=>{links.classList.toggle('open',o);menu.setAttribute('aria-expanded',o)};
+menu.onclick=()=>setMenu(!links.classList.contains('open'));
+links.onclick=e=>{if(e.target.closest('a'))setMenu(false)};
+// worksheet
+const num=id=>Math.max(0,parseFloat($(id).value.replace(/[^\d.]/g,''))||0),f=n=>Math.round(n).toLocaleString('en-US');
+const calc=()=>{const h=(num('#b1')+num('#b2')+num('#b3'))*52;$('#b5').textContent=f(h);$('#b7').textContent='$'+f(h*num('#b6'))};
+const pick=el=>{$$('.sheet .on').forEach(x=>x.classList.remove('on'));el.classList.add('on');$('#ref').textContent=el.dataset.ref||el.id.toUpperCase();$('#fx').textContent=el.dataset.fx||el.value};
+$$('.sheet input').forEach(i=>{i.oninput=()=>{calc();pick(i)};i.onfocus=()=>pick(i)});
+$$('.sheet td button').forEach(b=>b.onclick=b.onfocus=()=>pick(b));
+calc();$('#b7').classList.add('on');
+// 3,544 products, 50 outside the 98.6%
+const cv=$('#dots');let lastW=0;
+const draw=()=>{const w=cv.clientWidth,h=cv.clientHeight;if(!w||w===lastW)return;lastW=w;
+ const N=3544,r=devicePixelRatio||1;cv.width=w*r;cv.height=h*r;const c=cv.getContext('2d');c.scale(r,r);
+ let cols=Math.ceil(Math.sqrt(N*w/h));while(Math.ceil(N/cols)*(w/cols)>h)cols++;
+ const s=w/cols,miss=new Set();for(let k=0,x=7;miss.size<50;k++){x=(x*1103515245+12345)%2147483648;miss.add(Math.floor(x/2147483648*N))}
+ for(let i=0;i<N;i++){c.fillStyle=miss.has(i)?'#f0a22e':'#4a45d8';c.beginPath();c.arc((i%cols+.5)*s,(Math.floor(i/cols)+.5)*s,miss.has(i)?s*.46:s*.32,0,7);c.fill()}};
+draw();addEventListener('resize',draw);
+// project list
+const rows=$$('#ledger tbody tr'),more=$('#more');let cat='all',open=false;const LIMIT=12;
+const show=()=>{const m=rows.filter(r=>cat==='all'||r.dataset.c===cat);rows.forEach(r=>r.hidden=true);
+ const cut=cat==='all'&&!open;m.slice(0,cut?LIMIT:m.length).forEach(r=>r.hidden=false);more.hidden=!cut;more.style.display=cut?'':'none'};
+$$('.filters button').forEach(b=>b.onclick=()=>{cat=b.dataset.f;$$('.filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));show()});
+more.onclick=()=>{open=true;show();rows[LIMIT].querySelector('th').tabIndex=-1;rows[LIMIT].querySelector('th').focus({preventScroll:true})};
+show();
 </script>
 </body>
 </html>
