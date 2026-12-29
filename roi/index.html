@@ -17,23 +17,23 @@
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <style>
-  :root{--bg:#0B0F14;--panel:#121820;--panel2:#171F29;--line:#233040;--ink:#E6EDF3;--muted:#8B9BB0;--accent:#3DDC97;--accent2:#5B9CFF;--warn:#FFB454;--bad:#FF5C6C;--mono:'IBM Plex Mono',monospace;--sans:'Inter',system-ui,sans-serif}
+  :root{--bg:#121036;--panel:#1b1850;--panel2:#242066;--line:#3a3590;--ink:#f1f1ff;--muted:#b3b1e0;--accent:#f0a22e;--accent2:#a5a2ff;--warn:#35c9bb;--bad:#FF5C6C;--mono:'IBM Plex Mono',monospace;--sans:'Inter',system-ui,sans-serif}
   *{box-sizing:border-box;margin:0;padding:0}
   body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.5;min-height:100vh}
   a{color:var(--accent2)}
   button{font:inherit;cursor:pointer}
   .top{display:flex;align-items:center;gap:16px;padding:14px 22px;border-bottom:1px solid var(--line);background:var(--panel);position:sticky;top:0;z-index:10}
   .brand{display:flex;align-items:center;gap:10px;font-weight:700}
-  .brand .logo{width:28px;height:28px;border-radius:7px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;color:#0B0F14;font-family:var(--mono);font-weight:600;font-size:13px}
+  .brand .logo{width:28px;height:28px;border-radius:7px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;color:#121036;font-family:var(--mono);font-weight:600;font-size:13px}
   .brand small{display:block;font-weight:400;color:var(--muted);font-size:11px;letter-spacing:.06em;text-transform:uppercase}
   .grow{flex:1}
   .btn{background:var(--panel2);border:1px solid var(--line);color:var(--ink);padding:9px 14px;border-radius:8px;font-weight:500;font-size:13px;display:inline-flex;align-items:center;gap:8px}
-  .btn:hover{border-color:#34455a}
-  .btn.primary{background:var(--accent);color:#06110C;border-color:transparent}
+  .btn:hover{border-color:#5d58c4}
+  .btn.primary{background:var(--accent);color:#17183b;border-color:transparent}
   .btn.ghost{background:transparent}
   .btn.sm{padding:5px 9px;font-size:12px}
   .badge{font-family:var(--mono);font-size:11px;padding:3px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
-  .badge.pro{color:var(--accent);border-color:rgba(61,220,151,.35)}
+  .badge.pro{color:var(--accent);border-color:rgba(240,162,46,.35)}
   .wrap{max-width:1180px;margin:0 auto;padding:34px 22px 80px}
   h1{font-size:34px;line-height:1.1;letter-spacing:-.03em;font-weight:700;max-width:760px}
   h1 em{font-style:normal;color:var(--accent)}
@@ -55,7 +55,7 @@
   .kpi{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:14px}
   .kpi b{font-family:var(--mono);font-size:24px;display:block;line-height:1.1;letter-spacing:-.01em}
   .kpi span{font-size:11px;color:var(--muted)}
-  .kpi.hero{grid-column:1/-1;background:linear-gradient(135deg,rgba(61,220,151,.14),rgba(91,156,255,.10));border-color:rgba(61,220,151,.3)}
+  .kpi.hero{grid-column:1/-1;background:linear-gradient(135deg,rgba(240,162,46,.14),rgba(165,162,255,.10));border-color:rgba(240,162,46,.3)}
   .kpi.hero b{font-size:40px;color:var(--accent)}
   .price{margin-top:12px;padding:14px;border-radius:12px;border:1px solid var(--line);background:var(--panel2)}
   .price .row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:5px 0;border-bottom:1px dashed var(--line)}
@@ -74,7 +74,7 @@
   .modal input{width:100%;background:var(--panel2);border:1px solid var(--line);color:var(--ink);padding:10px 12px;border-radius:8px;font-family:var(--mono);font-size:13px;outline:0;margin-bottom:10px}
   .modal .row{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
   .err{color:var(--bad);font-size:12px;min-height:18px;margin-bottom:6px}
-  .toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#1b2532;border:1px solid var(--line);color:var(--ink);padding:10px 16px;border-radius:10px;font-size:13px;display:none;z-index:60}
+  .toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#2a2670;border:1px solid var(--line);color:var(--ink);padding:10px 16px;border-radius:10px;font-size:13px;display:none;z-index:60}
   .logoprev{width:44px;height:44px;border-radius:8px;object-fit:contain;background:#fff;display:none}
   .foot{margin-top:40px;color:var(--muted);font-size:12px;display:flex;gap:16px;flex-wrap:wrap}
   @media(max-width:900px){.grid{grid-template-columns:1fr}h1{font-size:28px}}
@@ -95,7 +95,7 @@
 </head>
 <body>
 <div class="top">
-  <div class="brand"><div class="logo">roi</div><div>Automation ROI Calculator<small>by Fluxelerate</small></div></div>
+  <a class="brand" href="/" style="color:inherit;text-decoration:none"><div class="logo">roi</div><div>Automation ROI Calculator<small>by Fluxelerate</small></div></a>
   <div class="grow"></div>
   <span class="badge" id="licBadge">Free, watermarked PDF</span>
   <button class="btn" id="btnPdf">Export ROI proposal PDF</button>
@@ -150,7 +150,7 @@
         <div class="kpis">
           <div class="kpi hero"><b id="kSave">$0</b><span>saved per year</span></div>
           <div class="kpi"><b id="kHours">0</b><span>hours freed per year</span></div>
-          <div class="kpi"><b id="kPayback">–</b><span>payback period</span></div>
+          <div class="kpi"><b id="kPayback">n/a</b><span>payback period</span></div>
           <div class="kpi"><b id="kRoi">0%</b><span>first-year ROI</span></div>
           <div class="kpi"><b id="kTotal">$0</b><span id="kTotalLbl">3-year net value</span></div>
         </div>
@@ -176,7 +176,7 @@
 .guide ol,.guide ul{color:var(--muted);margin:0 0 14px 22px}
 .guide li{margin:6px 0}
 .guide code{font-family:var(--mono);background:var(--panel2);padding:2px 6px;border-radius:5px;font-size:13px;color:var(--ink)}
-.guide .cta{display:inline-block;margin-top:14px;background:var(--accent);color:#06110C;padding:10px 16px;border-radius:8px;font-weight:600;text-decoration:none}
+.guide .cta{display:inline-block;margin-top:14px;background:var(--accent);color:#17183b;padding:10px 16px;border-radius:8px;font-weight:600;text-decoration:none}
 .guide .note{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:14px 16px;color:var(--muted);font-size:14px}
 </style>
 <section class="guide" id="guide">
@@ -248,7 +248,7 @@ const tasks=[];
 function addTask(t={name:'',hours:5,people:2,rate:25,freq:'week',errors:2,errCost:50}){
   const id=Date.now()+Math.random(); t.id=id; tasks.push(t);
   const el=document.createElement('div'); el.className='task'; el.dataset.id=id;
-  el.innerHTML=`<div class="hd"><input placeholder="Task name, e.g. Copying orders from email into the CRM" value="${t.name}" data-k="name"><span class="sav" data-sav>–</span><button class="btn sm ghost" data-del title="Remove">✕</button></div>
+  el.innerHTML=`<div class="hd"><input placeholder="Task name, e.g. Copying orders from email into the CRM" value="${t.name}" data-k="name"><span class="sav" data-sav>n/a</span><button class="btn sm ghost" data-del title="Remove">✕</button></div>
   <div class="f">
     <div><label>Hours spent per <span data-freqlbl>week</span> (per person)</label><input type="number" min="0" step="0.5" value="${t.hours}" data-k="hours"></div>
     <div><label>People doing it</label><input type="number" min="1" value="${t.people}" data-k="people"></div>
@@ -279,7 +279,7 @@ function calc(){
   const paybackMonths=netYear>0?fee/(netYear/12):Infinity; const roi=fee>0?(netYear-fee)/fee*100:0; const total=netYear*years-fee;
   R={client:$('#client').value,scope:$('#scope').value,cur:$('#cur').value||'$',pct,years,tools,hours:hours*pct,manual,after,netYear,saved,suggest,fee,paybackMonths,roi,total};
   $('#kSave').textContent=fmt(netYear); $('#kHours').textContent=Math.round(hours*pct).toLocaleString();
-  $('#kPayback').textContent=!isFinite(paybackMonths)?'–':paybackMonths<1?Math.max(1,Math.round(paybackMonths*30))+' days':paybackMonths<24?paybackMonths.toFixed(1)+' months':(paybackMonths/12).toFixed(1)+' years';
+  $('#kPayback').textContent=!isFinite(paybackMonths)?'n/a':paybackMonths<1?Math.max(1,Math.round(paybackMonths*30))+' days':paybackMonths<24?paybackMonths.toFixed(1)+' months':(paybackMonths/12).toFixed(1)+' years';
   $('#kRoi').textContent=(roi>=0?'+':'')+Math.round(roi)+'%'; $('#kTotal').textContent=fmt(total); $('#kTotalLbl').textContent=years+'-year net value';
   $('#pManual').textContent=fmt(manual); $('#pAfter').textContent=fmt(after); $('#pSuggest').textContent=fmt(suggest); $('#pFee').textContent=fmt(fee);
   $('#bar').style.width=Math.min(100,fee>0?fee/Math.max(1,netYear)*100:0)+'%';
@@ -293,7 +293,7 @@ $('#btnPdf').onclick=()=>{
   const me=$('#me').value||'', co=$('#co').value||'', contact=$('#contact').value||''; const cur=R.cur;
   const T=(t,size=10,bold=false,color=[24,30,38],x=m,maxW=W-2*m)=>{doc.setFont('helvetica',bold?'bold':'normal');doc.setFontSize(size);doc.setTextColor(...color);const lines=doc.splitTextToSize(String(t),maxW);lines.forEach(l=>{if(y>790){doc.addPage();y=m;}doc.text(l,x,y);y+=size*1.4;});};
   // header band
-  doc.setFillColor(11,15,20); doc.rect(0,0,W,96,'F');
+  doc.setFillColor(18,16,54); doc.rect(0,0,W,96,'F');
   if(logoData){ try{ doc.addImage(logoData,'PNG',W-m-54,21,54,54); }catch(e){} }
   doc.setTextColor(230,237,243); doc.setFont('helvetica','bold'); doc.setFontSize(18); doc.text('Automation ROI Proposal',m,42);
   doc.setFont('helvetica','normal'); doc.setFontSize(10); doc.setTextColor(139,155,176); doc.text(`Prepared for ${R.client||'your client'}  ·  ${new Date().toLocaleDateString()}`,m,62);
